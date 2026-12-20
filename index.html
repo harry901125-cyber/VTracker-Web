@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101321">
+<meta name="description" content="V-Tracker — VTuber / YouTuber 動態中心">
+<title>V-Tracker | Official Website</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #101321;
+  --card: #1d2235;
+  --accent: #B9A5FF;
+  --text: #f5f2ff;
+  --muted: #b5b8cb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6%;
+  border-bottom: 1px solid #30364b;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+select {
+  background: var(--card);
+  color: var(--text);
+  padding: 10px;
+  border: 1px solid #454b61;
+  border-radius: 12px;
+}
+
+.hero {
+  padding: 90px 20px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at top, #30264f, transparent 70%
+  );
+}
+
+.version {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 30px;
+  background: #30264f;
+  color: var(--accent);
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  margin: 20px 0 5px;
+}
+
+h2 { color: var(--accent); }
+
+p { color: var(--muted); }
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #19132b;
+  padding: 14px 28px;
+  margin: 15px 0;
+  border-radius: 28px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.button:hover { opacity: .85; }
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+section { margin-bottom: 60px; }
+
+.grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #30364b;
+  padding: 25px;
+  border-radius: 24px;
+}
+
+.card h3 { margin-top: 0; }
+
+details {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 12px 0;
+}
+
+summary { cursor: pointer; }
+
+li { margin: 10px 0; }
+
+.pass { color: #81c995; }
+
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  color: var(--muted);
+  border-top: 1px solid #30364b;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">V-Tracker</div>
+  <select id="language" aria-label="Language">
+    <option value="zh-Hant">繁體中文</option>
+    <option value="zh-Hans">简体中文</option>
+    <option value="en">English</option>
+    <option value="ja">日本語</option>
+    <option value="ko">한국어</option>
+  </select>
+</nav>
+
+<header class="hero">
+  <span class="version">v26.0.2 · Pre-release</span>
+  <h1>V-Tracker</h1>
+  <h2 data-i="headline"></h2>
+  <p data-i="intro"></p>
+
+  <a class="button"
+     href="https://github.com/harry901125-cyber/VTracker/releases/tag/v26.0.2"
+     data-i="download">
+  </a>
+
+  <p data-i="downloadNote"></p>
+</header>
+
+<main>
+
+<section>
+  <h2 data-i="features"></h2>
+
+  <div class="grid">
+    <article class="card">
+      <h3 data-i="f1"></h3>
+      <p data-i="d1"></p>
+    </article>
+
+    <article class="card">
+      <h3 data-i="f2"></h3>
+      <p data-i="d2"></p>
+    </article>
+
+    <article class="card">
+      <h3 data-i="f3"></h3>
+      <p data-i="d3"></p>
+    </article>
+
+    <article class="card">
+      <h3 data-i="f4"></h3>
+      <p data-i="d4"></p>
+    </article>
+
+    <article class="card">
+      <h3 data-i="f5"></h3>
+      <p data-i="d5"></p>
+    </article>
+
+    <article class="card">
+      <h3 data-i="f6"></h3>
+      <p data-i="d6"></p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2 data-i="compatibility"></h2>
+
+  <details open>
+    <summary data-i="testing"></summary>
+    <ul class="pass">
+      <li>✓ Samsung Galaxy A56</li>
+      <li>✓ Samsung Galaxy A53 · Android 16</li>
+      <li>✓ Pixel 10 · API 36 · Firebase Robo</li>
+      <li>✓ Android 17 · API 37.0 · Emulator</li>
+    </ul>
+    <p data-i="testNote"></p>
+  </details>
+
+  <details>
+    <summary data-i="requirements"></summary>
+    <p data-i="req1"></p>
+    <p data-i="req2"></p>
+    <p data-i="req3"></p>
+    <p data-i="req4"></p>
+  </details>
+</section>
+
+<section>
+  <h2 data-i="history"></h2>
+
+  <details open>
+    <summary>v26.0.2 · 2026-12-19</summary>
+    <p data-i="v2"></p>
+  </details>
+
+  <details>
+    <summary>v26.0.1.3 · 2026-12-16</summary>
+    <p data-i="v13"></p>
+  </details>
+
+  <details>
+    <summary>v26.0.1 · 2026-12-02</summary>
+    <p data-i="v1"></p>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 V-Tracker</p>
+  <p data-i="footer"></p>
+  <small data-i="disclaimer"></small>
+</footer>
+
+<script>
+const translations = {
+  "zh-Hant": {
+    headline: "VTuber / YouTuber 動態中心",
+    intro: "掌握最新影片與直播，不錯過每一次精彩時刻。",
+    download: "查看最新版本",
+    downloadNote: "無廣告測試版・下載及授權限測試使用者",
+    features: "核心功能",
+    f1: "📺 YouTube 訂閱同步",
+    d1: "透過 Google 帳號授權同步訂閱頻道。",
+    f2: "🔴 直播與影片",
+    d2: "集中查看最新影片與直播動態。",
+    f3: "⚡ 即時進度通知",
+    d3: "支援 Samsung Now Bar 與 Android Live Updates 實驗性模式。",
+    f4: "🔄 背景掃描",
+    d4: "離開 App 後仍可持續掃描。",
+    f5: "🌐 五國語言",
+    d5: "繁體中文、簡體中文、英文、日文及韓文。",
+    f6: "👤 多帳號支援",
+    d6: "不同帳號使用獨立快取資料。",
+    compatibility: "裝置相容性",
+    testing: "已通過的裝置測試",
+    testNote: "Robo 測試通過不代表即時通知功能已驗證。",
+    requirements: "系統需求與注意事項",
+    req1: "Android 8.0 以上，需具備相容的 Google 授權環境。",
+    req2: "不支援 HarmonyOS NEXT 原生系統。",
+    req3: "三星 Now Bar 目前可能需要開啟開發人員即時通知選項。",
+    req4: "通用 Live Updates 目前要求 API 36.1 以上，各品牌相容性仍待驗證。",
+    history: "版本更新紀錄",
+    v2: "新增 Android Live Updates 實驗性支援。",
+    v13: "修正首頁副標題及日期多語系顯示。",
+    v1: "首次發布，支援訂閱同步與 Samsung Now Bar。",
+    footer: "台灣自主開發",
+    disclaimer: "非 Google、YouTube 或 Samsung 官方產品。"
+  },
+
+  "zh-Hans": {
+    headline: "VTuber / YouTuber 动态中心",
+    intro: "掌握最新视频与直播动态。",
+    download: "查看最新版本",
+    downloadNote: "无广告测试版，仅限测试用户下载及授权",
+    features: "核心功能",
+    f1: "📺 YouTube 订阅同步",
+    d1: "通过 Google 账号同步订阅频道。",
+    f2: "🔴 直播与视频",
+    d2: "集中查看最新视频和直播。",
+    f3: "⚡ 实时进度通知",
+    d3: "支持 Samsung Now Bar 与实验性 Live Updates。",
+    f4: "🔄 后台扫描",
+    d4: "离开应用后仍可继续扫描。",
+    f5: "🌐 五种语言",
+    d5: "繁体中文、简体中文、英语、日语及韩语。",
+    f6: "👤 多账号支持",
+    d6: "各账号使用独立缓存。",
+    compatibility: "设备兼容性",
+    testing: "已通过的设备测试",
+    testNote: "Robo 测试通过不代表实时通知功能已验证。",
+    requirements: "系统要求与注意事项",
+    req1: "Android 8.0 以上，需要兼容的 Google 授权环境。",
+    req2: "不支持 HarmonyOS NEXT 原生系统。",
+    req3: "三星设备可能需要开启开发者实时通知选项。",
+    req4: "通用 Live Updates 目前需要 API 36.1 以上，其他品牌仍待验证。",
+    history: "版本更新记录",
+    v2: "新增 Android Live Updates 实验性支持。",
+    v13: "修复首页副标题及日期的多语言显示。",
+    v1: "首次发布，支持订阅同步与 Samsung Now Bar。",
+    footer: "台湾自主开发",
+    disclaimer: "非 Google、YouTube 或 Samsung 官方产品。"
+  },
+
+  en: {
+    headline: "Your VTuber & YouTuber Hub",
+    intro: "Stay up to date with new videos and live streams.",
+    download: "View latest release",
+    downloadNote: "Ad-free preview · Restricted test access",
+    features: "Core Features",
+    f1: "📺 Subscription Sync",
+    d1: "Sync YouTube subscriptions with Google authorization.",
+    f2: "🔴 Videos & Live Streams",
+    d2: "Discover recent uploads and live streams.",
+    f3: "⚡ Live Progress",
+    d3: "Samsung Now Bar and experimental Android Live Updates.",
+    f4: "🔄 Background Scanning",
+    d4: "Continue scanning outside the app.",
+    f5: "🌐 Five Languages",
+    d5: "Traditional Chinese, Simplified Chinese, English, Japanese and Korean.",
+    f6: "👤 Multiple Accounts",
+    d6: "Separate cache data for each account.",
+    compatibility: "Device Compatibility",
+    testing: "Passed Device Tests",
+    testNote: "Passing a Robo test does not verify Live Updates.",
+    requirements: "Requirements & Notes",
+    req1: "Android 8.0 or later with compatible Google authorization.",
+    req2: "Native HarmonyOS NEXT is not supported.",
+    req3: "Samsung Now Bar may require a developer option.",
+    req4: "Generic Live Updates currently require API 36.1 or later. OEM compatibility remains unverified.",
+    history: "Release History",
+    v2: "Added experimental Android Live Updates support.",
+    v13: "Fixed localized homepage subtitles and dates.",
+    v1: "Initial release with subscription sync and Samsung Now Bar.",
+    footer: "Independently developed in Taiwan",
+    disclaimer: "Not affiliated with Google, YouTube or Samsung."
+  },
+
+  ja: {
+    headline: "VTuber・YouTuber 情報センター",
+    intro: "最新の動画やライブ配信をチェック。",
+    download: "最新バージョンを見る",
+    downloadNote: "広告なしのテスト版・テストユーザー限定",
+    features: "主な機能",
+    f1: "📺 チャンネル同期",
+    d1: "Google アカウントで登録チャンネルを同期。",
+    f2: "🔴 動画とライブ",
+    d2: "最新動画やライブ配信を確認。",
+    f3: "⚡ リアルタイム通知",
+    d3: "Samsung Now Bar と試験的な Live Updates に対応。",
+    f4: "🔄 バックグラウンドスキャン",
+    d4: "アプリを離れてもスキャンを継続。",
+    f5: "🌐 5言語対応",
+    d5: "繁体字中国語、簡体字中国語、英語、日本語、韓国語。",
+    f6: "👤 マルチアカウント",
+    d6: "アカウントごとにキャッシュを管理。",
+    compatibility: "端末の互換性",
+    testing: "テスト済み端末",
+    testNote: "Robo テストは Live Updates の動作を保証しません。",
+    requirements: "動作環境と注意事項",
+    req1: "Android 8.0 以上。Google 認証環境が必要です。",
+    req2: "HarmonyOS NEXT には対応していません。",
+    req3: "Samsung 端末では開発者向け設定が必要な場合があります。",
+    req4: "汎用 Live Updates は API 36.1 以上が必要です。他社端末は未検証です。",
+    history: "更新履歴",
+    v2: "Android Live Updates の試験的対応を追加。",
+    v13: "ホーム画面の多言語表示を修正。",
+    v1: "初回リリース。Samsung Now Bar に対応。",
+    footer: "台湾で独自開発",
+    disclaimer: "Google、YouTube、Samsung の公式製品ではありません。"
+  },
+
+  ko: {
+    headline: "VTuber / YouTuber 소식 허브",
+    intro: "최신 영상과 라이브 방송을 확인하세요.",
+    download: "최신 버전 보기",
+    downloadNote: "광고 없는 테스트 버전 · 테스트 사용자 전용",
+    features: "주요 기능",
+    f1: "📺 구독 동기화",
+    d1: "Google 계정으로 YouTube 구독을 동기화합니다.",
+    f2: "🔴 영상 및 라이브",
+    d2: "최신 영상과 라이브 방송을 확인합니다.",
+    f3: "⚡ 실시간 진행 알림",
+    d3: "Samsung Now Bar 및 실험적 Live Updates 지원.",
+    f4: "🔄 백그라운드 스캔",
+    d4: "앱을 벗어나도 스캔을 계속합니다.",
+    f5: "🌐 5개 언어",
+    d5: "번체 중국어, 간체 중국어, 영어, 일본어, 한국어.",
+    f6: "👤 다중 계정",
+    d6: "계정별 독립 캐시를 지원합니다.",
+    compatibility: "기기 호환성",
+    testing: "테스트 통과 기기",
+    testNote: "Robo 테스트는 Live Updates 작동을 보장하지 않습니다.",
+    requirements: "시스템 요구 사항",
+    req1: "Android 8.0 이상 및 Google 인증 환경이 필요합니다.",
+    req2: "HarmonyOS NEXT는 지원하지 않습니다.",
+    req3: "삼성 기기는 개발자 옵션 설정이 필요할 수 있습니다.",
+    req4: "일반 Live Updates는 API 36.1 이상이 필요하며 다른 제조사는 검증되지 않았습니다.",
+    history: "업데이트 기록",
+    v2: "Android Live Updates 실험적 지원 추가.",
+    v13: "홈 화면 다국어 표시 수정.",
+    v1: "최초 출시 및 Samsung Now Bar 지원.",
+    footer: "대만 독자 개발",
+    disclaimer: "Google, YouTube, Samsung의 공식 제품이 아닙니다."
+  }
+};
+
+function changeLanguage(lang) {
+  const dictionary = translations[lang] || translations["zh-Hant"];
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i]").forEach(element => {
+    element.textContent = dictionary[element.dataset.i] || "";
+  });
+}
+
+document.getElementById("language")
+  .addEventListener("change", event => {
+    changeLanguage(event.target.value);
+  });
+
+changeLanguage("zh-Hant");
+</script>
+
+</body>
+</html>
