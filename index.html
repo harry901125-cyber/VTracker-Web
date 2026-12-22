@@ -504,6 +504,27 @@ changeLanguage("zh-Hant");
   font-weight: bold;
 }
 
+#vt-christmas{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;flex-wrap:wrap}
+#vt-christmas button,#vt-card button{cursor:pointer;min-height:44px;min-width:44px}
+#vt-gift{border-radius:24px;background:#ffffff10;border:1px solid #d9caff70;color:white;font:bold 15px system-ui;padding:6px 15px}
+#vt-gift:hover{background:#614995}
+#vt-card{width:min(420px,94vw);max-height:92dvh;padding:24px;border-radius:24px;border:1px solid #78679c;background:radial-gradient(ellipse at top,#423365,transparent 62%),#181b2d;color:white;text-align:center;line-height:1.55}
+#vt-card::backdrop{background:#08081aab}
+#vt-card .dismiss{position:absolute;right:6px;top:6px;background:none;color:white;font-size:26px;border:none;border-radius:50%}
+#vt-card .seal{font-size:30px;color:#ffe2a8}
+#vt-card h2{color:#f2eaff;margin:8px 0;font-size:23px}
+#vt-card .signature{color:#d4c5ff;margin:8px 0 20px;font-size:14px}
+#vt-card .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff30;padding:16px 0 6px}
+#vt-note{width:100%;background:#101321;color:white;border-radius:12px;border:1px solid #827797;font:16px/1.5 system-ui;padding:10px;resize:vertical}
+#vt-public,#vt-card small{font-size:13px;text-align:left;color:#c8cbe0}
+#vt-card .review{display:block;width:100%;margin:16px 0 10px;background:#c4adff;color:#1b1233;border:0;border-radius:22px;font:bold 16px system-ui}
+#vt-card .review:disabled{opacity:.55;cursor:default}
+#vt-card a{color:#d9caff;font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+  #vt-card[open] .seal{animation:unwrap .6s ease-out}
+  @keyframes unwrap{from{transform:translateY(20px) scale(.25) rotate(-20deg);opacity:0}}
+}
+
 .vt-snow {
   position: fixed;
   top: -30px;
@@ -562,7 +583,68 @@ changeLanguage("zh-Hant");
   banner.append(tree, greeting);
   document.body.prepend(banner);
 
+  const copy = {
+    "zh-Hant":["拆禮物","你拆到了一封信！","願你每次打開 V-Tracker，都剛好趕上最喜歡的那場直播。聖誕快樂！","留下祝福","需要登入 GitHub，確認送出後會以你的帳號公開留言。請勿填寫個資。","前往 GitHub 確認","看看大家的祝福","關閉"],
+    "zh-Hans":["拆礼物","你拆到了一封信！","愿你每次打开 V-Tracker，都刚好赶上最喜欢的那场直播。圣诞快乐！","留下祝福","需要登录 GitHub，确认提交后会用你的账号公开留言。请勿填写个人信息。","前往 GitHub 确认","看看大家的祝福","关闭"],
+    en:["Open gift","A letter for you!","May you always open V-Tracker just in time for your favorite stream. Merry Christmas!","Leave a wish","Sign in to GitHub to confirm. Your post will be public under your username. Leave out personal details.","Review on GitHub","Read other wishes","Close"],
+    ja:["プレゼントを開く","手紙が届きました！","V-Tracker を開くたびに、推しの配信に間に合いますように。メリークリスマス！","メッセージを書く","GitHub にログインして送信すると、ユーザー名と一緒に公開されます。個人情報は書かないでください。","GitHub で確認","みんなのメッセージ","閉じる"],
+    ko:["선물 열기","편지가 도착했어요!","V-Tracker를 열 때마다 좋아하는 방송이 딱 시작되길 바라요. 메리 크리스마스!","축하 메시지 남기기","GitHub에 로그인하고 제출하면 사용자 이름과 함께 공개됩니다. 개인정보는 적지 마세요.","GitHub에서 확인","다른 메시지 보기","닫기"]
+  };
+  const gift = document.createElement("button");
+  gift.id = "vt-gift";
+  gift.setAttribute("aria-haspopup","dialog");
+  banner.append(gift);
+  const card = document.createElement("dialog");
+  card.id = "vt-card";
+  card.setAttribute("aria-labelledby","vt-letter");
+  card.innerHTML = `
+    <button class="dismiss" autofocus>×</button>
+    <div class="seal" aria-hidden="true">✦　💌　✦</div>
+    <h2 id="vt-letter"></h2>
+    <div class="letter"></div>
+    <div class="signature">— V-Tracker · 2026</div>
+    <div class="row"><label for="vt-note"></label><small>0 / 160</small></div>
+    <textarea id="vt-note" maxlength="160" rows="3" aria-describedby="vt-public"></textarea>
+    <div id="vt-public"></div>
+    <button class="review" disabled></button>
+    <a target="_blank" rel="noopener noreferrer"></a>`;
+  document.body.append(card);
+  const get = s => card.querySelector(s);
+  const note = get("textarea");
+  const issues = "https://github.com/harry901125-cyber/VTracker-Web/issues";
+  get("a").href = issues + "?q=" + encodeURIComponent("is:issue in:title VTChristmas2026");
+  function translateCard() {
+    const t = copy[document.documentElement.lang] || copy["zh-Hant"];
+    gift.textContent = "🎁 " + t[0];
+    ["h2",".letter","label","#vt-public",".review","a"].forEach((s,i)=>get(s).textContent=t[i+1]);
+    get(".dismiss").setAttribute("aria-label",t[7]);
+  }
+  note.oninput = () => {
+    get("small").textContent = note.value.length + " / 160";
+    get(".review").disabled = !note.value.trim();
+  };
+  get(".review").onclick = () => {
+    const body = note.value.trim();
+    if (!body || Date.now() >= end) return;
+    const params = new URLSearchParams({title:"[VTChristmas2026] 🎄 V-Tracker",body});
+    window.open(issues + "/new?" + params, "_blank", "noopener,noreferrer");
+  };
+  get(".dismiss").onclick = () => card.close();
+  card.onclick = e => {
+    if(e.target === card && !card.matches(":hover")) card.close();
+  };
+  let previousMode;
+  gift.onclick = () => {
+    if(Date.now() >= end) return;
+    previousMode = mode;
+    revealSecret();
+    setSnow(2);
+    card.showModal();
+  };
+  card.onclose = () => setSnow(previousMode);
+
   function updateGreeting() {
+    translateCard();
     const lang = document.documentElement.lang;
     const text = messages[lang] || messages["zh-Hant"];
     greeting.textContent = " " + text[secret ? 1 : 0];
@@ -648,6 +730,8 @@ changeLanguage("zh-Hant");
   const timer = setInterval(() => {
     if (Date.now() >= end) {
       clearSnow();
+      card.close();
+      card.remove();
       banner.remove();
       observer.disconnect();
       document.removeEventListener("keydown", handleKey);
