@@ -680,7 +680,15 @@ changeLanguage("zh-Hant");
   const note = get("textarea");
   const words = () => copy[document.documentElement.lang] || copy["zh-Hant"];
   let sending = false;
+  function setStatus(element, key) {
+    if (key == null) delete element.dataset.statusKey;
+    else element.dataset.statusKey = key;
+    element.textContent = key == null ? "" : words()[key];
+  }
   function translateCard() {
+    card.querySelectorAll("[data-status-key]").forEach(el => {
+      el.textContent = words()[el.dataset.statusKey];
+    });
     const t = words();
     gift.textContent = "🎁 " + t[0];
     ["h2","#vt-public",".review",".send"].forEach((s,i)=>get(s).textContent=t[i+1]);
@@ -695,20 +703,20 @@ changeLanguage("zh-Hant");
     get("small").textContent=note.value.length+" / 160";
     get(".send").disabled=!API || sending || !note.value.trim();
   }
-  note.oninput=()=>{get("#vt-hint").textContent="";updateReview()};
+  note.oninput=()=>{setStatus(get("#vt-hint"),null);updateReview()};
   get(".send").onclick=async()=>{
     if(!API || sending || !note.value.trim() || Date.now()>=end)return;
     sending=true;
     updateReview();
     const hint=get("#vt-hint");
-    hint.textContent=words()[9];
+    setStatus(hint,9);
     try{
       const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
         body:JSON.stringify({message:note.value.trim()}),redirect:"error",signal:AbortSignal.timeout(15000)});
       if(response.status!==201 || (await response.json()).pending!==true)throw Error();
       note.value="";
-      hint.textContent=words()[7];
-    }catch{hint.textContent=words()[8]}
+      setStatus(hint,7);
+    }catch{setStatus(hint,8)}
     finally{sending=false;updateReview()}
   };
   get(".read").onclick=async()=>{
@@ -719,11 +727,12 @@ changeLanguage("zh-Hant");
       const response=await fetch(API,{redirect:"error",signal:AbortSignal.timeout(15000)});
       if(!response.ok)throw Error();
       const list=await response.json();
+      delete feed.dataset.statusKey;
       feed.replaceChildren(...list.map(msg=>{
         const p=document.createElement("p");p.textContent=msg;return p;
       }));
-      if(!list.length)feed.textContent=words()[11];
-    }catch{feed.textContent=words()[12]}
+      if(!list.length)setStatus(feed,11);
+    }catch{setStatus(feed,12)}
     finally{get(".read").disabled=false}
   };
   get(".dismiss").onclick = () => card.close();
