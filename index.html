@@ -515,8 +515,12 @@ changeLanguage("zh-Hant");
 #vt-card .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff30;padding:16px 0 6px}
 #vt-note{width:100%;background:#101321;color:white;border-radius:12px;border:1px solid #827797;font:16px/1.5 system-ui;padding:10px;resize:vertical}
 #vt-public,#vt-card small{font-size:13px;text-align:left;color:#c8cbe0}
-#vt-card .review,#vt-card .send{display:block;width:100%;margin:16px 0 10px;background:#c4adff;color:#1b1233;border:0;border-radius:22px;font:bold 16px system-ui}
+#vt-card .send{display:block;width:100%;margin:16px 0 10px;background:#c4adff;color:#1b1233;border:0;border-radius:22px;font:bold 16px system-ui}
 #vt-card button:disabled{background:#393e4f;color:#ced1db;cursor:not-allowed}
+#vt-hint[data-tone="error"]{color:#ffb2bd}
+#vt-hint[data-tone="ok"]{color:#96f2cd}
+#vt-hint[data-tone="review"]{color:#ffdb92}
+#vt-note[aria-invalid="true"]{border-color:#ff94a5}
 #vt-hint{color:#dfd1ff;font-size:14px;margin-top:10px}
 #vt-card .feed p{overflow-wrap:anywhere;white-space:pre-wrap;text-align:left;background:#29243c;padding:12px;border-radius:12px}
 #vt-card .read{border:none;background:none;cursor:pointer;text-decoration:underline;min-height:44px;color:#d9caff;font-size:14px}
@@ -581,81 +585,116 @@ changeLanguage("zh-Hant");
 
   const API = "https://vtracker-wishes-api.harry901125.workers.dev/wishes"; // Worker URL + /wishes
   const copy = {
-  "zh-Hant": [
-    "拆禮物",
-    "留下祝福",
-    "送出後由開發者審核，通過才會公開。請勿填寫個資。",
-    "前往 GitHub 確認",
-    "送交開發者審核",
-    "關閉",
-    "祝福暫未開放，等待開發者設定。",
-    "已送出，等待開發者審核。",
-    "無法確認送出，請稍後再試。",
-    "送出中…",
-    "查看已公開的祝福",
-    "目前沒有公開的祝福。",
-    "暫時無法載入。"
-  ],
-  "zh-Hans": [
-    "拆礼物",
-    "留下祝福",
-    "开发者审核通过后才会公开。请勿填写个人信息。",
-    "前往 GitHub 确认",
-    "提交开发者审核",
-    "关闭",
-    "暂未开放，等待开发者设置。",
-    "已提交，等待审核。",
-    "无法确认提交，请稍后再试。",
-    "提交中…",
-    "查看已公开的祝福",
-    "暂无公开祝福。",
-    "暂时无法加载。"
-  ],
-  "en": [
-    "Open gift",
-    "Leave a wish",
-    "Only approved wishes are public. Leave out personal details.",
-    "Review on GitHub",
-    "Send for developer review",
-    "Close",
-    "Submissions are not open yet.",
-    "Sent for review.",
-    "Submission unconfirmed. Try again later.",
-    "Sending…",
-    "Read approved wishes",
-    "No public wishes yet.",
-    "Could not load wishes."
-  ],
-  "ja": [
-    "プレゼントを開く",
-    "メッセージを書く",
-    "開発者の承認後に公開されます。個人情報は書かないでください。",
-    "GitHub で確認",
-    "開発者に審査を依頼",
-    "閉じる",
-    "受付開始までお待ちください。",
-    "送信しました。承認待ちです。",
-    "送信を確認できませんでした。後ほどお試しください。",
-    "送信中…",
-    "公開メッセージを見る",
-    "まだ公開されていません。",
-    "読み込めませんでした。"
-  ],
-  "ko": [
-    "선물 열기",
-    "축하 메시지 남기기",
-    "개발자 승인 후 공개됩니다. 개인정보를 적지 마세요.",
-    "GitHub에서 확인",
-    "개발자에게 검토 요청",
-    "닫기",
-    "아직 접수를 시작하지 않았습니다.",
-    "전송했습니다. 승인 대기 중입니다.",
-    "전송을 확인하지 못했습니다. 잠시 후 다시 시도하세요.",
-    "전송 중…",
-    "공개 메시지 보기",
-    "공개 메시지가 없습니다.",
-    "불러올 수 없습니다."
-  ]
+    "zh-Hant": [
+        "拆禮物",
+        "留下祝福",
+        "送出後由系統檢查，部分留言需人工審核。請勿填寫個資。",
+        "符合自動公開規則。",
+        "送出祝福",
+        "關閉",
+        "目前不在活動期間。",
+        "已送出，等待開發者審核。",
+        "無法確認送出，請稍後再試。",
+        "送出中…",
+        "查看已公開的祝福",
+        "目前沒有公開的祝福。",
+        "暫時無法載入。",
+        "送出後需由開發者審核。",
+        "疑似含有個資，請移除後再送出。",
+        "留言含有不適合公開的詞句，請修改。",
+        "祝福已公開！",
+        "一分鐘內已有相同留言，或待審留言已滿。請稍後再試。",
+        "請輸入 1 至 160 字的有效留言。",
+        "留言未通過檢查，請移除個資或不當內容。"
+    ],
+    "zh-Hans": [
+        "拆礼物",
+        "留下祝福",
+        "提交后自动检查，部分留言需要人工审核。请勿填写个人信息。",
+        "符合自动公开规则。",
+        "送出祝福",
+        "关闭",
+        "目前不在活动期间。",
+        "已提交，等待审核。",
+        "无法确认提交，请稍后再试。",
+        "提交中…",
+        "查看已公开的祝福",
+        "暂无公开祝福。",
+        "暂时无法加载。",
+        "提交后需要人工审核。",
+        "疑似含有个人信息，请移除。",
+        "请修改不适合公开的词句。",
+        "祝福已公开！",
+        "一分钟内重复提交或审核队列已满，请稍后再试。",
+        "请输入 1 至 160 字的有效留言。",
+        "未通过检查，请移除个人信息或不当内容。"
+    ],
+    "en": [
+        "Open gift",
+        "Leave a wish",
+        "Wishes are checked automatically. Some need review. Omit personal details.",
+        "Eligible for automatic publication.",
+        "Send wish",
+        "Close",
+        "The event is closed.",
+        "Sent for review.",
+        "Submission unconfirmed. Try again later.",
+        "Sending…",
+        "Read approved wishes",
+        "No public wishes yet.",
+        "Could not load wishes.",
+        "This wish will need review.",
+        "Remove possible personal details.",
+        "Please rephrase inappropriate language.",
+        "Your wish is public!",
+        "Duplicate within one minute or review queue full. Try later.",
+        "Enter a valid wish of 1–160 characters.",
+        "Please remove personal details or inappropriate language."
+    ],
+    "ja": [
+        "プレゼントを開く",
+        "メッセージを書く",
+        "自動チェック後、内容により確認が必要です。個人情報は書かないでください。",
+        "自動公開の対象です。",
+        "送信する",
+        "閉じる",
+        "受付期間外です。",
+        "送信しました。承認待ちです。",
+        "送信を確認できませんでした。後ほどお試しください。",
+        "送信中…",
+        "公開メッセージを見る",
+        "まだ公開されていません。",
+        "読み込めませんでした。",
+        "送信後に審査が必要です。",
+        "個人情報と思われる箇所を削除してください。",
+        "不適切な表現を変更してください。",
+        "公開しました！",
+        "1分以内の重複送信か、審査待ちが上限に達しています。",
+        "1～160文字で入力してください。",
+        "個人情報や不適切な表現を削除してください。"
+    ],
+    "ko": [
+        "선물 열기",
+        "축하 메시지 남기기",
+        "자동 검사 후 일부 메시지는 검토를 거칩니다. 개인정보는 입력하지 마세요.",
+        "자동 공개 대상입니다.",
+        "메시지 보내기",
+        "닫기",
+        "이벤트 기간이 아닙니다.",
+        "전송했습니다. 승인 대기 중입니다.",
+        "전송을 확인하지 못했습니다. 잠시 후 다시 시도하세요.",
+        "전송 중…",
+        "공개 메시지 보기",
+        "공개 메시지가 없습니다.",
+        "불러올 수 없습니다.",
+        "전송 후 검토가 필요합니다.",
+        "개인정보로 보이는 내용을 삭제하세요.",
+        "부적절한 표현을 수정하세요.",
+        "메시지가 공개되었습니다!",
+        "1분 내 중복 전송이거나 검토 대기열이 가득 찼습니다.",
+        "1~160자로 입력하세요.",
+        "개인정보나 부적절한 표현을 삭제하세요."
+    ]
 };
   const gift = document.createElement("button");
   gift.id = "vt-gift";
@@ -672,7 +711,6 @@ changeLanguage("zh-Hant");
     <div id="vt-public"></div>
     <div id="vt-hint" role="status"></div>
     <button type="button" class="send" disabled></button>
-    <button type="button" class="review" disabled></button>
     <button type="button" class="read" hidden></button>
     <div class="feed" aria-live="polite"></div>`;
   document.body.append(card);
@@ -691,50 +729,97 @@ changeLanguage("zh-Hant");
     });
     const t = words();
     gift.textContent = "🎁 " + t[0];
-    ["h2","#vt-public",".review",".send"].forEach((s,i)=>get(s).textContent=t[i+1]);
+    get("h2").textContent=t[1];
+    get("#vt-public").textContent=t[2];
+    get(".send").textContent=t[4];
     get(".dismiss").setAttribute("aria-label",t[5]);
     get(".read").textContent=t[10];
     get(".read").hidden=!API;
     if(!API) get("#vt-hint").textContent=t[6];
     updateReview();
   }
+function checkWish(raw) {
+  const message = raw.trim();
+  if (!raw) return null;
+  const key = message.normalize('NFKC').replace(/[\s\p{Cf}\uFE0F]/gu, '');
+  if (!key || message.length > 160 || /[\x00-\x08\x0B-\x1F\x7F]/.test(message))
+    return 18;
+  if (/09(?:[-().]?\d){8}|(?:\+?886)-?9(?:-?\d){8}|[A-Z][12]\d{8}|[^@]+@[^@]+\.[^@]+/i.test(key))
+    return 14;
+  if (/去死|幹你娘|色情直播|保證獲利|代領驗證碼/.test(key))
+    return 15;
+  const plain = key.replace(/[!。,.，🎉🎄🎁✨❤💜💕😊🥳🎅🎊⭐]/gu, '');
+  const greeting = /^(?:祝(?:大家|你|您|各位)?)?(?:聖誕快樂|耶誕快樂|新年快樂|平安夜快樂|平安喜樂|身體健康|萬事如意|心想事成|MerryChristmas|HappyNewYear){1,3}$/i;
+  if (!/[\p{Cf}\p{Cc}]/u.test(message) && (greeting.test(plain) ||
+      (!plain && /[🎉🎄🎁✨❤💜💕😊🥳🎅🎊⭐]/u.test(key))))
+    return 3;
+  return 13;
+}
+  function showHint(key) {
+    const hint=get("#vt-hint");
+    hint.dataset.tone=[3,16].includes(key) ? "ok" :
+      [7,13].includes(key) ? "review" : key==null || key===9 ? "" : "error";
+    setStatus(hint,key);
+  }
+  let blocked=false;
   function updateReview(){
+    const key=checkWish(note.value);
     note.disabled=!API || sending;
     get("small").textContent=note.value.length+" / 160";
-    get(".send").disabled=!API || sending || !note.value.trim();
+    note.setAttribute("aria-invalid",String(blocked || [14,15,18].includes(key)));
+    get(".send").disabled=!API || sending || blocked || ![3,13].includes(key);
   }
-  note.oninput=()=>{setStatus(get("#vt-hint"),null);updateReview()};
+  note.oninput=()=>{
+    blocked=false;
+    updateReview();
+    showHint(checkWish(note.value));
+  };
   get(".send").onclick=async()=>{
-    if(!API || sending || !note.value.trim() || Date.now()>=end)return;
+    updateReview();
+    if(get(".send").disabled || Date.now()>=end)return;
     sending=true;
     updateReview();
-    const hint=get("#vt-hint");
-    setStatus(hint,9);
+    showHint(9);
     try{
       const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
         body:JSON.stringify({message:note.value.trim()}),redirect:"error",signal:AbortSignal.timeout(15000)});
-      if(response.status!==201 || (await response.json()).pending!==true)throw Error();
+      if(response.status===422 || response.status===400){
+        blocked=true;
+        return showHint(response.status===422 ? 19 : 18);
+      }
+      if(response.status===429)return showHint(17);
+      if(response.status===410)return showHint(6);
+      if(response.status!==201)throw Error();
+      const result=await response.json();
+      const approved=result.status==="approved" || result.approved===true;
+      if(!approved && result.status!=="pending" && result.pending!==true)throw Error();
       note.value="";
-      setStatus(hint,7);
-    }catch{setStatus(hint,8)}
+      showHint(approved ? 16 : 7);
+      if(approved)void loadWishes();
+    }catch{showHint(8)}
     finally{sending=false;updateReview()}
   };
-  get(".read").onclick=async()=>{
+  let loadId=0;
+  async function loadWishes(){
     if(!API)return;
+    const id=++loadId;
     const feed=get(".feed");
     get(".read").disabled=true;
     try{
-      const response=await fetch(API,{redirect:"error",signal:AbortSignal.timeout(15000)});
+      const response=await fetch(API,{redirect:"error",cache:"no-store",signal:AbortSignal.timeout(15000)});
       if(!response.ok)throw Error();
       const list=await response.json();
+      if(id!==loadId)return;
+      if(!Array.isArray(list))throw Error();
       delete feed.dataset.statusKey;
       feed.replaceChildren(...list.map(msg=>{
         const p=document.createElement("p");p.textContent=msg;return p;
       }));
       if(!list.length)setStatus(feed,11);
-    }catch{setStatus(feed,12)}
-    finally{get(".read").disabled=false}
-  };
+    }catch{if(id===loadId)setStatus(feed,12)}
+    finally{if(id===loadId)get(".read").disabled=false}
+  }
+  get(".read").onclick=loadWishes;
   get(".dismiss").onclick = () => card.close();
   card.onclick = e => {
     if(e.target === card && !card.matches(":hover")) card.close();
