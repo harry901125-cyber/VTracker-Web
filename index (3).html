@@ -1,0 +1,951 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101321">
+<meta name="description" content="V-Tracker — VTuber / YouTuber 動態中心">
+<title>V-Tracker | Official Website</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #101321;
+  --card: #1d2235;
+  --accent: #B9A5FF;
+  --text: #f5f2ff;
+  --muted: #b5b8cb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6%;
+  border-bottom: 1px solid #30364b;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+select {
+  background: var(--card);
+  color: var(--text);
+  padding: 10px;
+  border: 1px solid #454b61;
+  border-radius: 12px;
+}
+
+.hero {
+  padding: 90px 20px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at top, #30264f, transparent 70%
+  );
+}
+
+.version {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 30px;
+  background: #30264f;
+  color: var(--accent);
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  margin: 20px 0 5px;
+}
+
+h2 { color: var(--accent); }
+
+p { color: var(--muted); }
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #19132b;
+  padding: 14px 28px;
+  margin: 15px 0;
+  border-radius: 28px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.button:hover { opacity: .85; }
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+section { margin-bottom: 60px; }
+
+.grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #30364b;
+  padding: 25px;
+  border-radius: 24px;
+}
+
+.card h3 { margin-top: 0; }
+
+details {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 12px 0;
+}
+
+summary { cursor: pointer; }
+
+li { margin: 10px 0; }
+
+.pass { color: #81c995; }
+
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  color: var(--muted);
+  border-top: 1px solid #30364b;
+}
+
+nav {gap:10px;position:relative;z-index:10}
+#language {margin-left:auto}
+.vt-menu {margin:0;padding:0;border:1px solid #454b61;border-radius:12px;position:relative}
+.vt-menu summary {list-style:none;width:42px;text-align:center;line-height:42px;font-size:23px;color:var(--accent)}
+.vt-menu summary::-webkit-details-marker {display:none}
+.vt-links {position:absolute;top:calc(100% + 10px);right:0;width:min(260px,85vw);max-height:60vh;overflow:auto;background:var(--card);padding:8px;border:1px solid #454b61;border-radius:18px;box-shadow:0 14px 44px #0007}
+.vt-links a {display:block;padding:12px 16px;border-radius:12px;color:var(--text);text-decoration:none}
+.vt-links a:is(:hover,:focus-visible),.vt-menu[open] summary {background:#b9a5ff22;color:var(--accent)}
+.vt-links a:last-child {color:var(--accent);font-weight:bold}
+#feedback {scroll-margin-top:16px}
+#feedback p {color:var(--muted);line-height:1.65}
+.vt-actions {display:flex;flex-wrap:wrap;gap:12px}
+.vt-actions .button {margin:0}
+.vt-actions .button:last-child {background:transparent;color:var(--accent);border:1px solid var(--accent)}
+@media(max-width:380px){nav{padding:14px 3%;gap:6px}.logo{font-size:19px}#language{padding:8px 4px}}
+</style>
+</head>
+
+<body id="top">
+
+<nav>
+  <div class="logo">V-Tracker</div>
+  <select id="language" aria-label="Language">
+    <option value="zh-Hant">繁體中文</option>
+    <option value="zh-Hans">简体中文</option>
+    <option value="en">English</option>
+    <option value="ja">日本語</option>
+    <option value="ko">한국어</option>
+  </select>
+  <details class="vt-menu">
+    <summary aria-label="選單">☰</summary>
+    <div class="vt-links">
+      <a href="#top" data-i="home"></a>
+      <a href="#features" data-i="features"></a>
+      <a href="#compatibility" data-i="compatibility"></a>
+      <a href="#history" data-i="history"></a>
+      <a href="#feedback" data-i="feedback"></a>
+    </div>
+  </details>
+</nav>
+
+<header class="hero">
+  <span class="version">v26.0.2 · Pre-release</span>
+  <h1>V-Tracker</h1>
+  <h2 data-i="headline"></h2>
+  <p data-i="intro"></p>
+
+  <a class="button"
+     href="https://github.com/harry901125-cyber/VTracker/releases/tag/v26.0.2"
+     data-i="download">
+  </a>
+
+  <p data-i="downloadNote"></p>
+</header>
+
+<main>
+
+<section id="features">
+  <h2 data-i="features"></h2>
+
+  <div class="grid">
+    <article class="card">
+      <h3 data-i="f1"></h3>
+      <p data-i="d1"></p>
+    </article>
+
+    <article class="card">
+      <h3 data-i="f2"></h3>
+      <p data-i="d2"></p>
+    </article>
+
+    <article class="card">
+      <h3 data-i="f3"></h3>
+      <p data-i="d3"></p>
+    </article>
+
+    <article class="card">
+      <h3 data-i="f4"></h3>
+      <p data-i="d4"></p>
+    </article>
+
+    <article class="card">
+      <h3 data-i="f5"></h3>
+      <p data-i="d5"></p>
+    </article>
+
+    <article class="card">
+      <h3 data-i="f6"></h3>
+      <p data-i="d6"></p>
+    </article>
+  </div>
+</section>
+
+<section id="compatibility">
+  <h2 data-i="compatibility"></h2>
+
+  <details open>
+    <summary data-i="testing"></summary>
+    <ul class="pass">
+      <li>✓ Samsung Galaxy A56</li>
+      <li>✓ Samsung Galaxy A53 · Android 16</li>
+      <li>✓ Pixel 10 · API 36 · Firebase Robo</li>
+      <li>✓ Android 17 · API 37.0 · Emulator</li>
+    </ul>
+    <p data-i="testNote"></p>
+  </details>
+
+  <details>
+    <summary data-i="requirements"></summary>
+    <p data-i="req1"></p>
+    <p data-i="req2"></p>
+    <p data-i="req3"></p>
+    <p data-i="req4"></p>
+  </details>
+</section>
+
+<section id="history">
+  <h2 data-i="history"></h2>
+
+  <details open>
+    <summary>v26.0.2 · 2026-12-19</summary>
+    <p data-i="v2"></p>
+  </details>
+
+  <details>
+    <summary>v26.0.1.3 · 2026-12-16</summary>
+    <p data-i="v13"></p>
+  </details>
+
+  <details>
+    <summary>v26.0.1 · 2026-12-02</summary>
+    <p data-i="v1"></p>
+  </details>
+</section>
+
+<section id="feedback" tabindex="-1">
+  <h2 data-i="feedback"></h2>
+  <div class="card">
+    <p data-i="guide"></p>
+    <p data-i="privacy"></p>
+    <div class="vt-actions">
+      <a class="button" href="https://github.com/harry901125-cyber/VTracker-Web/issues/new?title=%5BBug%5D%20" target="_blank" rel="noopener" data-i="bug"></a>
+      <a class="button" href="https://github.com/harry901125-cyber/VTracker-Web/issues/new?title=%5BFeature%5D%20" target="_blank" rel="noopener" data-i="idea"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 V-Tracker</p>
+  <p data-i="footer"></p>
+  <small data-i="disclaimer"></small>
+</footer>
+
+<script>
+const translations = {
+  "zh-Hant": {
+    headline: "VTuber / YouTuber 動態中心",
+    intro: "掌握最新影片與直播，不錯過每一次精彩時刻。",
+    download: "查看最新版本",
+    downloadNote: "無廣告測試版・下載及授權限測試使用者",
+    features: "核心功能",
+    f1: "📺 YouTube 訂閱同步",
+    d1: "透過 Google 帳號授權同步訂閱頻道。",
+    f2: "🔴 直播與影片",
+    d2: "集中查看最新影片與直播動態。",
+    f3: "⚡ 即時進度通知",
+    d3: "支援 Samsung Now Bar 與 Android Live Updates 實驗性模式。",
+    f4: "🔄 背景掃描",
+    d4: "離開 App 後仍可持續掃描。",
+    f5: "🌐 五國語言",
+    d5: "繁體中文、簡體中文、英文、日文及韓文。",
+    f6: "👤 多帳號支援",
+    d6: "不同帳號使用獨立快取資料。",
+    compatibility: "裝置相容性",
+    testing: "已通過的裝置測試",
+    testNote: "Robo 測試通過不代表即時通知功能已驗證。",
+    requirements: "系統需求與注意事項",
+    req1: "Android 8.0 以上，需具備相容的 Google 授權環境。",
+    req2: "不支援 HarmonyOS NEXT 原生系統。",
+    req3: "三星 Now Bar 目前可能需要開啟開發人員即時通知選項。",
+    req4: "通用 Live Updates 目前要求 API 36.1 以上，各品牌相容性仍待驗證。",
+    history: "版本更新紀錄",
+    v2: "新增 Android Live Updates 實驗性支援。",
+    v13: "修正首頁副標題及日期多語系顯示。",
+    v1: "首次發布，支援訂閱同步與 Samsung Now Bar。",
+    footer: "台灣自主開發",
+    disclaimer: "非 Google、YouTube 或 Samsung 官方產品。"
+  },
+
+  "zh-Hans": {
+    headline: "VTuber / YouTuber 动态中心",
+    intro: "掌握最新视频与直播动态。",
+    download: "查看最新版本",
+    downloadNote: "无广告测试版，仅限测试用户下载及授权",
+    features: "核心功能",
+    f1: "📺 YouTube 订阅同步",
+    d1: "通过 Google 账号同步订阅频道。",
+    f2: "🔴 直播与视频",
+    d2: "集中查看最新视频和直播。",
+    f3: "⚡ 实时进度通知",
+    d3: "支持 Samsung Now Bar 与实验性 Live Updates。",
+    f4: "🔄 后台扫描",
+    d4: "离开应用后仍可继续扫描。",
+    f5: "🌐 五种语言",
+    d5: "繁体中文、简体中文、英语、日语及韩语。",
+    f6: "👤 多账号支持",
+    d6: "各账号使用独立缓存。",
+    compatibility: "设备兼容性",
+    testing: "已通过的设备测试",
+    testNote: "Robo 测试通过不代表实时通知功能已验证。",
+    requirements: "系统要求与注意事项",
+    req1: "Android 8.0 以上，需要兼容的 Google 授权环境。",
+    req2: "不支持 HarmonyOS NEXT 原生系统。",
+    req3: "三星设备可能需要开启开发者实时通知选项。",
+    req4: "通用 Live Updates 目前需要 API 36.1 以上，其他品牌仍待验证。",
+    history: "版本更新记录",
+    v2: "新增 Android Live Updates 实验性支持。",
+    v13: "修复首页副标题及日期的多语言显示。",
+    v1: "首次发布，支持订阅同步与 Samsung Now Bar。",
+    footer: "台湾自主开发",
+    disclaimer: "非 Google、YouTube 或 Samsung 官方产品。"
+  },
+
+  en: {
+    headline: "Your VTuber & YouTuber Hub",
+    intro: "Stay up to date with new videos and live streams.",
+    download: "View latest release",
+    downloadNote: "Ad-free preview · Restricted test access",
+    features: "Core Features",
+    f1: "📺 Subscription Sync",
+    d1: "Sync YouTube subscriptions with Google authorization.",
+    f2: "🔴 Videos & Live Streams",
+    d2: "Discover recent uploads and live streams.",
+    f3: "⚡ Live Progress",
+    d3: "Samsung Now Bar and experimental Android Live Updates.",
+    f4: "🔄 Background Scanning",
+    d4: "Continue scanning outside the app.",
+    f5: "🌐 Five Languages",
+    d5: "Traditional Chinese, Simplified Chinese, English, Japanese and Korean.",
+    f6: "👤 Multiple Accounts",
+    d6: "Separate cache data for each account.",
+    compatibility: "Device Compatibility",
+    testing: "Passed Device Tests",
+    testNote: "Passing a Robo test does not verify Live Updates.",
+    requirements: "Requirements & Notes",
+    req1: "Android 8.0 or later with compatible Google authorization.",
+    req2: "Native HarmonyOS NEXT is not supported.",
+    req3: "Samsung Now Bar may require a developer option.",
+    req4: "Generic Live Updates currently require API 36.1 or later. OEM compatibility remains unverified.",
+    history: "Release History",
+    v2: "Added experimental Android Live Updates support.",
+    v13: "Fixed localized homepage subtitles and dates.",
+    v1: "Initial release with subscription sync and Samsung Now Bar.",
+    footer: "Independently developed in Taiwan",
+    disclaimer: "Not affiliated with Google, YouTube or Samsung."
+  },
+
+  ja: {
+    headline: "VTuber・YouTuber 情報センター",
+    intro: "最新の動画やライブ配信をチェック。",
+    download: "最新バージョンを見る",
+    downloadNote: "広告なしのテスト版・テストユーザー限定",
+    features: "主な機能",
+    f1: "📺 チャンネル同期",
+    d1: "Google アカウントで登録チャンネルを同期。",
+    f2: "🔴 動画とライブ",
+    d2: "最新動画やライブ配信を確認。",
+    f3: "⚡ リアルタイム通知",
+    d3: "Samsung Now Bar と試験的な Live Updates に対応。",
+    f4: "🔄 バックグラウンドスキャン",
+    d4: "アプリを離れてもスキャンを継続。",
+    f5: "🌐 5言語対応",
+    d5: "繁体字中国語、簡体字中国語、英語、日本語、韓国語。",
+    f6: "👤 マルチアカウント",
+    d6: "アカウントごとにキャッシュを管理。",
+    compatibility: "端末の互換性",
+    testing: "テスト済み端末",
+    testNote: "Robo テストは Live Updates の動作を保証しません。",
+    requirements: "動作環境と注意事項",
+    req1: "Android 8.0 以上。Google 認証環境が必要です。",
+    req2: "HarmonyOS NEXT には対応していません。",
+    req3: "Samsung 端末では開発者向け設定が必要な場合があります。",
+    req4: "汎用 Live Updates は API 36.1 以上が必要です。他社端末は未検証です。",
+    history: "更新履歴",
+    v2: "Android Live Updates の試験的対応を追加。",
+    v13: "ホーム画面の多言語表示を修正。",
+    v1: "初回リリース。Samsung Now Bar に対応。",
+    footer: "台湾で独自開発",
+    disclaimer: "Google、YouTube、Samsung の公式製品ではありません。"
+  },
+
+  ko: {
+    headline: "VTuber / YouTuber 소식 허브",
+    intro: "최신 영상과 라이브 방송을 확인하세요.",
+    download: "최신 버전 보기",
+    downloadNote: "광고 없는 테스트 버전 · 테스트 사용자 전용",
+    features: "주요 기능",
+    f1: "📺 구독 동기화",
+    d1: "Google 계정으로 YouTube 구독을 동기화합니다.",
+    f2: "🔴 영상 및 라이브",
+    d2: "최신 영상과 라이브 방송을 확인합니다.",
+    f3: "⚡ 실시간 진행 알림",
+    d3: "Samsung Now Bar 및 실험적 Live Updates 지원.",
+    f4: "🔄 백그라운드 스캔",
+    d4: "앱을 벗어나도 스캔을 계속합니다.",
+    f5: "🌐 5개 언어",
+    d5: "번체 중국어, 간체 중국어, 영어, 일본어, 한국어.",
+    f6: "👤 다중 계정",
+    d6: "계정별 독립 캐시를 지원합니다.",
+    compatibility: "기기 호환성",
+    testing: "테스트 통과 기기",
+    testNote: "Robo 테스트는 Live Updates 작동을 보장하지 않습니다.",
+    requirements: "시스템 요구 사항",
+    req1: "Android 8.0 이상 및 Google 인증 환경이 필요합니다.",
+    req2: "HarmonyOS NEXT는 지원하지 않습니다.",
+    req3: "삼성 기기는 개발자 옵션 설정이 필요할 수 있습니다.",
+    req4: "일반 Live Updates는 API 36.1 이상이 필요하며 다른 제조사는 검증되지 않았습니다.",
+    history: "업데이트 기록",
+    v2: "Android Live Updates 실험적 지원 추가.",
+    v13: "홈 화면 다국어 표시 수정.",
+    v1: "최초 출시 및 Samsung Now Bar 지원.",
+    footer: "대만 독자 개발",
+    disclaimer: "Google, YouTube, Samsung의 공식 제품이 아닙니다."
+  }
+};
+
+Object.assign(translations["zh-Hant"], {"menu": "選單", "home": "首頁", "feedback": "問題回報與功能建議", "guide": "請提供裝置型號、系統與 App 版本，並說明如何重現問題。若是網站問題，請附上瀏覽器名稱。", "privacy": "請登入 GitHub 送出。回報內容會公開，請移除個資、密碼和授權憑證。", "bug": "回報問題", "idea": "提出功能建議"});
+Object.assign(translations["zh-Hans"], {"menu": "菜单", "home": "首页", "feedback": "问题反馈与功能建议", "guide": "请提供设备型号、系统和 App 版本及复现步骤。网站问题请注明浏览器。", "privacy": "请登录 GitHub 提交。内容会公开，请移除个人信息、密码和授权凭证。", "bug": "反馈问题", "idea": "提出功能建议"});
+Object.assign(translations["en"], {"menu": "Menu", "home": "Home", "feedback": "Report a problem or suggest a feature", "guide": "Include your device, OS, app version and steps to reproduce. For website issues, include your browser.", "privacy": "Sign in to GitHub to submit. Reports are public. Remove personal details, passwords and tokens.", "bug": "Report a problem", "idea": "Suggest a feature"});
+Object.assign(translations["ja"], {"menu": "メニュー", "home": "ホーム", "feedback": "不具合報告・機能提案", "guide": "端末名、OS とアプリのバージョン、再現手順をご記入ください。サイトの問題にはブラウザ名も添えてください。", "privacy": "GitHub にログインして投稿してください。内容は公開されるため、個人情報、パスワード、トークンは削除してください。", "bug": "不具合を報告", "idea": "機能を提案"});
+Object.assign(translations["ko"], {"menu": "메뉴", "home": "홈", "feedback": "문제 신고 및 기능 제안", "guide": "기기 모델, 운영체제 및 앱 버전과 재현 단계를 알려 주세요. 웹사이트 문제라면 브라우저 이름도 적어 주세요.", "privacy": "GitHub에 로그인하여 제출하세요. 내용은 공개되므로 개인정보, 비밀번호 및 토큰을 삭제하세요.", "bug": "문제 신고", "idea": "기능 제안"});
+
+const vtMenu = document.querySelector(".vt-menu");
+document.addEventListener("click", event => {
+  if (!vtMenu.contains(event.target) || event.target.closest(".vt-links a")) vtMenu.open = false;
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && vtMenu.open) {
+    vtMenu.open = false;
+    vtMenu.querySelector("summary").focus();
+  }
+});
+function changeLanguage(lang) {
+  const dictionary = translations[lang] || translations["zh-Hant"];
+  document.documentElement.lang = lang;
+  vtMenu.querySelector("summary").setAttribute("aria-label", dictionary.menu);
+
+  document.querySelectorAll("[data-i]").forEach(element => {
+    element.textContent = dictionary[element.dataset.i] || "";
+  });
+}
+
+document.getElementById("language")
+  .addEventListener("change", event => {
+    changeLanguage(event.target.value);
+  });
+
+changeLanguage("zh-Hant");
+</script>
+
+<!-- V-Tracker Christmas Event 2026 -->
+<style>
+#vt-christmas {
+  text-align: center;
+  padding: 14px;
+  background: linear-gradient(120deg, #292044, #173b35);
+  color: #e5d9ff;
+  border-bottom: 1px solid #B9A5FF;
+  font-weight: bold;
+}
+
+#vt-christmas{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;flex-wrap:wrap}
+#vt-christmas button,#vt-card button{cursor:pointer;min-height:44px;min-width:44px}
+#vt-gift{border-radius:24px;background:#ffffff10;border:1px solid #d9caff70;color:white;font:bold 15px system-ui;padding:6px 15px}
+#vt-gift:hover{background:#614995}
+#vt-card{width:min(420px,94vw);max-height:92dvh;padding:24px;border-radius:24px;border:1px solid #78679c;background:radial-gradient(ellipse at top,#423365,transparent 62%),#181b2d;color:white;text-align:center;line-height:1.55}
+#vt-card::backdrop{background:#08081aab}
+#vt-card .dismiss{position:absolute;right:6px;top:6px;background:none;color:white;font-size:26px;border:none;border-radius:50%}
+#vt-card h2{color:#f2eaff;margin:8px 0;font-size:23px}
+#vt-card .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff30;padding:16px 0 6px}
+#vt-note{width:100%;background:#101321;color:white;border-radius:12px;border:1px solid #827797;font:16px/1.5 system-ui;padding:10px;resize:vertical}
+#vt-public,#vt-card small{font-size:13px;text-align:left;color:#c8cbe0}
+#vt-card .send{display:block;width:100%;margin:16px 0 10px;background:#c4adff;color:#1b1233;border:0;border-radius:22px;font:bold 16px system-ui}
+#vt-card button:disabled{background:#393e4f;color:#ced1db;cursor:not-allowed}
+#vt-hint[data-tone="error"]{color:#ffb2bd}
+#vt-hint[data-tone="ok"]{color:#96f2cd}
+#vt-hint[data-tone="review"]{color:#ffdb92}
+#vt-note[aria-invalid="true"]{border-color:#ff94a5}
+#vt-hint{color:#dfd1ff;font-size:14px;margin-top:10px}
+#vt-card .feed p{overflow-wrap:anywhere;white-space:pre-wrap;text-align:left;background:#29243c;padding:12px;border-radius:12px}
+#vt-card .read{border:none;background:none;cursor:pointer;text-decoration:underline;min-height:44px;color:#d9caff;font-size:14px}
+
+.vt-snow {
+  position: fixed;
+  top: -30px;
+  color: white;
+  pointer-events: none;
+  z-index: 9999;
+  animation: vt-snowfall linear infinite;
+}
+
+@keyframes vt-snowfall {
+  to {
+    transform: translateY(calc(100vh + 60px))
+               rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-snow {
+    display: none;
+  }
+}
+</style>
+
+
+<script>
+(() => {
+  const start = Date.parse("2026-12-20T00:00:00+08:00");
+  const end = Date.parse("2027-01-08T00:00:00+08:00");
+
+  if (Date.now() < start || Date.now() >= end) return;
+
+  const messages = {
+    "zh-Hant": ["聖誕快樂！期間限定至 1/7", "你發現了隱藏彩蛋！聖誕快樂！"],
+    "zh-Hans": ["圣诞快乐！期间限定至 1/7", "你发现了隐藏彩蛋！圣诞快乐！"],
+    "en": ["Merry Christmas! Until Jan 7", "You found the secret! Merry Christmas!"],
+    "ja": ["メリークリスマス！1月7日まで", "隠しイースターエッグ発見！"],
+    "ko": ["메리 크리스마스! 1월 7일까지", "숨겨진 이스터 에그를 발견했어요!"]
+  };
+
+  let taps = 0;
+  let mode = 0;
+  let secret = false;
+  let keys = "";
+
+  const banner = document.createElement("div");
+  banner.id = "vt-christmas";
+
+  const tree = document.createElement("button");
+  tree.textContent = "🎄";
+  tree.setAttribute("aria-label", "Christmas tree");
+  tree.style.cssText =
+    "background:none;border:0;font-size:24px;cursor:pointer;touch-action:manipulation;";
+
+  const greeting = document.createElement("span");
+
+  banner.append(tree, greeting);
+  document.body.prepend(banner);
+
+  const API = "https://vtracker-wishes-api.harry901125.workers.dev/wishes"; // Worker URL + /wishes
+  const copy = {
+    "zh-Hant": [
+        "拆禮物",
+        "留下祝福",
+        "送出後由系統檢查，部分留言需人工審核。請勿填寫個資。",
+        "符合自動公開規則。",
+        "送出祝福",
+        "關閉",
+        "目前不在活動期間。",
+        "已送出，等待開發者審核。",
+        "無法確認送出，請稍後再試。",
+        "送出中…",
+        "查看已公開的祝福",
+        "目前沒有公開的祝福。",
+        "暫時無法載入。",
+        "送出後需由開發者審核。",
+        "疑似含有個資，請移除後再送出。",
+        "留言含有不適合公開的詞句，請修改。",
+        "祝福已公開！",
+        "一分鐘內已有相同留言，或待審留言已滿。請稍後再試。",
+        "請輸入 1 至 160 字的有效留言。",
+        "留言未通過檢查，請移除個資或不當內容。"
+    ],
+    "zh-Hans": [
+        "拆礼物",
+        "留下祝福",
+        "提交后自动检查，部分留言需要人工审核。请勿填写个人信息。",
+        "符合自动公开规则。",
+        "送出祝福",
+        "关闭",
+        "目前不在活动期间。",
+        "已提交，等待审核。",
+        "无法确认提交，请稍后再试。",
+        "提交中…",
+        "查看已公开的祝福",
+        "暂无公开祝福。",
+        "暂时无法加载。",
+        "提交后需要人工审核。",
+        "疑似含有个人信息，请移除。",
+        "请修改不适合公开的词句。",
+        "祝福已公开！",
+        "一分钟内重复提交或审核队列已满，请稍后再试。",
+        "请输入 1 至 160 字的有效留言。",
+        "未通过检查，请移除个人信息或不当内容。"
+    ],
+    "en": [
+        "Open gift",
+        "Leave a wish",
+        "Wishes are checked automatically. Some need review. Omit personal details.",
+        "Eligible for automatic publication.",
+        "Send wish",
+        "Close",
+        "The event is closed.",
+        "Sent for review.",
+        "Submission unconfirmed. Try again later.",
+        "Sending…",
+        "Read approved wishes",
+        "No public wishes yet.",
+        "Could not load wishes.",
+        "This wish will need review.",
+        "Remove possible personal details.",
+        "Please rephrase inappropriate language.",
+        "Your wish is public!",
+        "Duplicate within one minute or review queue full. Try later.",
+        "Enter a valid wish of 1–160 characters.",
+        "Please remove personal details or inappropriate language."
+    ],
+    "ja": [
+        "プレゼントを開く",
+        "メッセージを書く",
+        "自動チェック後、内容により確認が必要です。個人情報は書かないでください。",
+        "自動公開の対象です。",
+        "送信する",
+        "閉じる",
+        "受付期間外です。",
+        "送信しました。承認待ちです。",
+        "送信を確認できませんでした。後ほどお試しください。",
+        "送信中…",
+        "公開メッセージを見る",
+        "まだ公開されていません。",
+        "読み込めませんでした。",
+        "送信後に審査が必要です。",
+        "個人情報と思われる箇所を削除してください。",
+        "不適切な表現を変更してください。",
+        "公開しました！",
+        "1分以内の重複送信か、審査待ちが上限に達しています。",
+        "1～160文字で入力してください。",
+        "個人情報や不適切な表現を削除してください。"
+    ],
+    "ko": [
+        "선물 열기",
+        "축하 메시지 남기기",
+        "자동 검사 후 일부 메시지는 검토를 거칩니다. 개인정보는 입력하지 마세요.",
+        "자동 공개 대상입니다.",
+        "메시지 보내기",
+        "닫기",
+        "이벤트 기간이 아닙니다.",
+        "전송했습니다. 승인 대기 중입니다.",
+        "전송을 확인하지 못했습니다. 잠시 후 다시 시도하세요.",
+        "전송 중…",
+        "공개 메시지 보기",
+        "공개 메시지가 없습니다.",
+        "불러올 수 없습니다.",
+        "전송 후 검토가 필요합니다.",
+        "개인정보로 보이는 내용을 삭제하세요.",
+        "부적절한 표현을 수정하세요.",
+        "메시지가 공개되었습니다!",
+        "1분 내 중복 전송이거나 검토 대기열이 가득 찼습니다.",
+        "1~160자로 입력하세요.",
+        "개인정보나 부적절한 표현을 삭제하세요."
+    ]
+};
+  const gift = document.createElement("button");
+  gift.id = "vt-gift";
+  gift.setAttribute("aria-haspopup","dialog");
+  banner.append(gift);
+  const card = document.createElement("dialog");
+  card.id = "vt-card";
+  card.setAttribute("aria-labelledby","vt-letter");
+  card.innerHTML = `
+    <button class="dismiss" autofocus>×</button>
+    <h2 id="vt-letter"></h2>
+    <div class="row"><span></span><small>0 / 160</small></div>
+    <textarea id="vt-note" maxlength="160" rows="3" aria-labelledby="vt-letter" aria-describedby="vt-hint vt-public"></textarea>
+    <div id="vt-public"></div>
+    <div id="vt-hint" role="status"></div>
+    <button type="button" class="send" disabled></button>
+    <button type="button" class="read" hidden></button>
+    <div class="feed" aria-live="polite"></div>`;
+  document.body.append(card);
+  const get = s => card.querySelector(s);
+  const note = get("textarea");
+  const words = () => copy[document.documentElement.lang] || copy["zh-Hant"];
+  let sending = false;
+  function setStatus(element, key) {
+    if (key == null) delete element.dataset.statusKey;
+    else element.dataset.statusKey = key;
+    element.textContent = key == null ? "" : words()[key];
+  }
+  function translateCard() {
+    card.querySelectorAll("[data-status-key]").forEach(el => {
+      el.textContent = words()[el.dataset.statusKey];
+    });
+    const t = words();
+    gift.textContent = "🎁 " + t[0];
+    get("h2").textContent=t[1];
+    get("#vt-public").textContent=t[2];
+    get(".send").textContent=t[4];
+    get(".dismiss").setAttribute("aria-label",t[5]);
+    get(".read").textContent=t[10];
+    get(".read").hidden=!API;
+    if(!API) get("#vt-hint").textContent=t[6];
+    updateReview();
+  }
+function checkWish(raw) {
+  const message = raw.trim();
+  if (!raw) return null;
+  const key = message.normalize('NFKC').replace(/[\s\p{Cf}\uFE0F]/gu, '');
+  if (!key || message.length > 160 || /[\x00-\x08\x0B-\x1F\x7F]/.test(message))
+    return 18;
+  if (/09(?:[-().]?\d){8}|(?:\+?886)-?9(?:-?\d){8}|[A-Z][12]\d{8}|[^@]+@[^@]+\.[^@]+/i.test(key))
+    return 14;
+  if (/去死|幹你娘|色情直播|保證獲利|代領驗證碼/.test(key))
+    return 15;
+  const plain = key.replace(/[!。,.，🎉🎄🎁✨❤💜💕😊🥳🎅🎊⭐]/gu, '');
+  const greeting = /^(?:祝(?:大家|你|您|各位)?)?(?:聖誕快樂|耶誕快樂|新年快樂|平安夜快樂|平安喜樂|身體健康|萬事如意|心想事成|MerryChristmas|HappyNewYear){1,3}$/i;
+  if (!/[\p{Cf}\p{Cc}]/u.test(message) && (greeting.test(plain) ||
+      (!plain && /[🎉🎄🎁✨❤💜💕😊🥳🎅🎊⭐]/u.test(key))))
+    return 3;
+  return 13;
+}
+  function showHint(key) {
+    const hint=get("#vt-hint");
+    hint.dataset.tone=[3,16].includes(key) ? "ok" :
+      [7,13].includes(key) ? "review" : key==null || key===9 ? "" : "error";
+    setStatus(hint,key);
+  }
+  let blocked=false;
+  function updateReview(){
+    const key=checkWish(note.value);
+    note.disabled=!API || sending;
+    get("small").textContent=note.value.length+" / 160";
+    note.setAttribute("aria-invalid",String(blocked || [14,15,18].includes(key)));
+    get(".send").disabled=!API || sending || blocked || ![3,13].includes(key);
+  }
+  note.oninput=()=>{
+    blocked=false;
+    updateReview();
+    showHint(checkWish(note.value));
+  };
+  get(".send").onclick=async()=>{
+    updateReview();
+    if(get(".send").disabled || Date.now()>=end)return;
+    sending=true;
+    updateReview();
+    showHint(9);
+    try{
+      const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message:note.value.trim()}),redirect:"error",signal:AbortSignal.timeout(15000)});
+      if(response.status===422 || response.status===400){
+        blocked=true;
+        return showHint(response.status===422 ? 19 : 18);
+      }
+      if(response.status===429)return showHint(17);
+      if(response.status===410)return showHint(6);
+      if(response.status!==201)throw Error();
+      const result=await response.json();
+      const approved=result.status==="approved" || result.approved===true;
+      if(!approved && result.status!=="pending" && result.pending!==true)throw Error();
+      note.value="";
+      showHint(approved ? 16 : 7);
+      if(approved)void loadWishes();
+    }catch{showHint(8)}
+    finally{sending=false;updateReview()}
+  };
+  let loadId=0;
+  async function loadWishes(){
+    if(!API)return;
+    const id=++loadId;
+    const feed=get(".feed");
+    get(".read").disabled=true;
+    try{
+      const response=await fetch(API,{redirect:"error",cache:"no-store",signal:AbortSignal.timeout(15000)});
+      if(!response.ok)throw Error();
+      const list=await response.json();
+      if(id!==loadId)return;
+      if(!Array.isArray(list))throw Error();
+      delete feed.dataset.statusKey;
+      feed.replaceChildren(...list.map(msg=>{
+        const p=document.createElement("p");p.textContent=msg;return p;
+      }));
+      if(!list.length)setStatus(feed,11);
+    }catch{if(id===loadId)setStatus(feed,12)}
+    finally{if(id===loadId)get(".read").disabled=false}
+  }
+  get(".read").onclick=loadWishes;
+  get(".dismiss").onclick = () => card.close();
+  card.onclick = e => {
+    if(e.target === card && !card.matches(":hover")) card.close();
+  };
+  let previousMode;
+  gift.onclick = () => {
+    if(Date.now() >= end) return;
+    previousMode = mode;
+    updateReview();
+    setSnow(2);
+    card.showModal();
+  };
+  card.onclose = () => setSnow(previousMode);
+
+  function updateGreeting() {
+    translateCard();
+    const lang = document.documentElement.lang;
+    const text = messages[lang] || messages["zh-Hant"];
+    greeting.textContent = " " + text[secret ? 1 : 0];
+  }
+
+  updateGreeting();
+
+  const observer = new MutationObserver(updateGreeting);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"]
+  });
+
+  function clearSnow() {
+    document.querySelectorAll(".vt-snow")
+      .forEach(el => el.remove());
+  }
+
+  function setSnow(level) {
+    if (Date.now() >= end) return;
+
+    clearSnow();
+    mode = level;
+
+    const count = level === 2 ? 80 : level === 1 ? 30 : 0;
+
+    for (let i = 0; i < count; i++) {
+      const snow = document.createElement("span");
+      snow.className = "vt-snow";
+      snow.setAttribute("aria-hidden", "true");
+
+      snow.textContent =
+        level === 2 && i % 10 === 0 ? "🎁" : "❄";
+
+      snow.style.left = Math.random() * 96 + "vw";
+      snow.style.fontSize = 8 + Math.random() * 14 + "px";
+      snow.style.opacity = 0.3 + Math.random() * 0.6;
+      snow.style.animationDuration =
+        (level === 2 ? 3 : 6) + Math.random() * 8 + "s";
+      snow.style.animationDelay =
+        -Math.random() * 10 + "s";
+
+      document.body.appendChild(snow);
+    }
+  }
+
+  tree.addEventListener("click", () => {
+    taps++;
+
+    if (taps % 5 === 0) {
+      setSnow((mode + 1) % 3);
+    }
+  });
+
+  const title = document.querySelector("h1");
+
+  function revealSecret() {
+    if (Date.now() >= end) return;
+    secret = true;
+    updateGreeting();
+  }
+
+  if (title) {
+    title.addEventListener("dblclick", revealSecret);
+  }
+
+  function handleKey(event) {
+    if (event.target.matches("input, textarea, select") ||
+        event.target.isContentEditable) return;
+
+    if (event.key.length !== 1) return;
+
+    keys = (keys + event.key.toUpperCase()).slice(-4);
+
+    if (keys === "XMAS") {
+      setSnow(1);
+      keys = "";
+    }
+  }
+
+  document.addEventListener("keydown", handleKey);
+
+  const timer = setInterval(() => {
+    if (Date.now() >= end) {
+      clearSnow();
+      card.close();
+      card.remove();
+      banner.remove();
+      observer.disconnect();
+      document.removeEventListener("keydown", handleKey);
+      if (title) {
+        title.removeEventListener("dblclick", revealSecret);
+      }
+      clearInterval(timer);
+    }
+  }, 1000);
+})();
+</script>
+
+
+<!-- End Christmas Event -->
+<section class="glass" style="text-align:center; padding:30px;">
+    <h2>其他平台</h2>
+
+    <p>V-Tracker 同時提供 iOS / iPadOS 版本。</p>
+
+    <a class="button"
+       href="https://harry901125-cyber.github.io/V-Tracker-iOS-Web/">
+        iOS / iPadOS 版本
+    </a>
+</section>
+</body>
+</html>
