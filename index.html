@@ -238,10 +238,27 @@ nav {gap:10px;position:relative;z-index:10}
   <h2 data-i="headline"></h2>
   <p data-i="intro"></p>
 
+  <div style="display:flex; gap:12px;
+ justify-content:center; flex-wrap:wrap;">
+
   <a class="button"
      href="https://github.com/harry901125-cyber/VTracker/releases/tag/v26.0.2"
-     data-i="download">
+     style="display:inline-flex;align-items:center;gap:10px;">
+    <img src="https://api.iconify.design/mdi/github.svg?color=white"
+         width="28" height="28" alt="">
+    GitHub
+    <span data-i="download"></span>
   </a>
+
+  <button class="button" disabled
+          style="display:inline-flex;align-items:center;
+          gap:10px;opacity:0.65;cursor:not-allowed;">
+    <img src="https://api.iconify.design/logos/google-play-icon.svg"
+         width="28" height="28" alt="">
+    Google Play（即將推出）
+  </button>
+
+</div>
 
   <p data-i="downloadNote"></p>
 </header>
