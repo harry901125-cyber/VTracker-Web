@@ -263,7 +263,7 @@ button.button {
           gap:10px;opacity:0.65;cursor:not-allowed;">
     <img src="https://api.iconify.design/logos/google-play-icon.svg"
          width="28" height="28" alt="">
-    Google Play（即將推出）
+    Google Play <span data-i="playSoon"></span>
   </button>
 
 </div>
@@ -546,7 +546,30 @@ const translations = {
     disclaimer: "Google, YouTube, Samsung의 공식 제품이 아닙니다."
   }
 };
+Object.assign(translations["zh-Hant"], {
+  playSoon: "（即將推出）",
+  downloadNote: "GitHub 無廣告測試版・下載及授權限測試使用者"
+});
 
+Object.assign(translations["zh-Hans"], {
+  playSoon: "（即将推出）",
+  downloadNote: "GitHub 无广告测试版・仅限测试用户下载及授权"
+});
+
+Object.assign(translations["en"], {
+  playSoon: "(Coming Soon)",
+  downloadNote: "GitHub ad-free preview · Restricted test access"
+});
+
+Object.assign(translations["ja"], {
+  playSoon: "（近日公開）",
+  downloadNote: "GitHub 広告なしテスト版・テストユーザー限定"
+});
+
+Object.assign(translations["ko"], {
+  playSoon: "(출시 예정)",
+  downloadNote: "GitHub 광고 없는 테스트 버전 · 테스트 사용자 전용"
+});
 Object.assign(translations["zh-Hant"], {"menu": "選單", "home": "首頁", "feedback": "問題回報與功能建議", "guide": "請提供裝置型號、系統與 App 版本，並說明如何重現問題。若是網站問題，請附上瀏覽器名稱。", "privacy": "請登入 GitHub 送出。回報內容會公開，請移除個資、密碼和授權憑證。", "bug": "回報問題", "idea": "提出功能建議"});
 Object.assign(translations["zh-Hans"], {"menu": "菜单", "home": "首页", "feedback": "问题反馈与功能建议", "guide": "请提供设备型号、系统和 App 版本及复现步骤。网站问题请注明浏览器。", "privacy": "请登录 GitHub 提交。内容会公开，请移除个人信息、密码和授权凭证。", "bug": "反馈问题", "idea": "提出功能建议"});
 Object.assign(translations["en"], {"menu": "Menu", "home": "Home", "feedback": "Report a problem or suggest a feature", "guide": "Include your device, OS, app version and steps to reproduce. For website issues, include your browser.", "privacy": "Sign in to GitHub to submit. Reports are public. Remove personal details, passwords and tokens.", "bug": "Report a problem", "idea": "Suggest a feature"});
