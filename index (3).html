@@ -147,6 +147,14 @@ nav {gap:10px;position:relative;z-index:10}
 .vt-actions .button {margin:0}
 .vt-actions .button:last-child {background:transparent;color:var(--accent);border:1px solid var(--accent)}
 @media(max-width:380px){nav{padding:14px 3%;gap:6px}.logo{font-size:19px}#language{padding:8px 4px}}
+a.button,
+button.button {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
 </style>
 </head>
 
@@ -173,16 +181,92 @@ nav {gap:10px;position:relative;z-index:10}
   </details>
 </nav>
 
+<style>
+#ny:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 36px;padding:18px 12px;background:linear-gradient(105deg,#181d32,#312653,#181d32);text-align:center;border-bottom:1px solid #514373}
+#ny strong{font-size:20px;letter-spacing:.03em}
+#ny strong::before,#ny strong::after{content:"✦";color:#ffd58f;margin:0 10px;font-size:15px}
+#ny small{display:block;color:#d0c9ed;font-size:12px}
+#ny [role=timer]:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,320px);line-height:1.25}
+#ny span{color:#ddd6fa;font-size:12px}
+#ny span+span{border-left:1px solid #ffffff30}
+#ny b{display:block;color:white;font-size:clamp(24px,6vw,32px);font-variant-numeric:tabular-nums}
+#ny span:first-child b{color:#ffd58f}
+</style>
+<div id="ny" hidden>
+  <div><strong></strong><small></small></div>
+  <div role="timer"><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>
+</div>
+<script>
+(() => {
+  const panel = document.getElementById('ny');
+  const clock = panel.querySelector('[role=timer]');
+  const digits = [...clock.querySelectorAll('b')];
+  const names = digits.map(el => el.parentNode.appendChild(document.createTextNode('')));
+  const labels = {
+    'zh-Hant':['2027 跨年倒數','台灣時間','2027 新年快樂！','天','時','分','秒'],
+    'zh-Hans':['2027 跨年倒数','台湾时间','2027 新年快乐！','天','时','分','秒'],
+    en:['Countdown to 2027','Taiwan time','Happy New Year 2027!','Days','Hrs','Min','Sec'],
+    ja:['2027年まであと','台湾時間','2027年 明けましておめでとうございます！','日','時間','分','秒'],
+    ko:['2027년 새해까지','대만 시간','2027년 새해 복 많이 받으세요!','일','시간','분','초']
+  };
+  const target = Date.parse('2027-01-01T00:00:00+08:00');
+  const end = Date.parse('2027-01-08T00:00:00+08:00');
+  let timeout;
+  function update() {
+    clearTimeout(timeout);
+    const now = Date.now();
+    panel.hidden = now >= end;
+    if (panel.hidden) return;
+    const left = Math.ceil((target-now)/1000);
+    const words = labels[document.documentElement.lang] || labels['zh-Hant'];
+    clock.hidden = left <= 0;
+    panel.querySelector('strong').textContent = words[clock.hidden ? 2 : 0];
+    panel.querySelector('small').textContent = clock.hidden ? '' : words[1]+' · UTC+8';
+    if (clock.hidden) {
+      timeout = setTimeout(update,end-now);
+      return;
+    }
+    const parts = [left/86400,left/3600%24,left/60%60,left%60];
+    digits.forEach((el,i) => {
+      el.textContent = String(Math.floor(parts[i])).padStart(2,'0');
+      names[i].data = words[i+3];
+    });
+    timeout = setTimeout(update,1000-now%1000);
+  }
+  new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  document.addEventListener('visibilitychange',update);
+  window.addEventListener('pageshow',update);
+  update();
+})();
+</script>
+
 <header class="hero">
   <span class="version">v26.0.2 · Pre-release</span>
   <h1>V-Tracker</h1>
   <h2 data-i="headline"></h2>
   <p data-i="intro"></p>
 
+  <div style="display:flex; gap:12px;
+ justify-content:center; flex-wrap:wrap;">
+
   <a class="button"
      href="https://github.com/harry901125-cyber/VTracker/releases/tag/v26.0.2"
-     data-i="download">
+     style="display:inline-flex;align-items:center;gap:10px;">
+    <img src="https://api.iconify.design/mdi/github.svg?color=white"
+         width="28" height="28" alt="">
+    GitHub
+    <span data-i="download"></span>
   </a>
+
+  <button class="button" disabled
+          style="display:inline-flex;align-items:center;
+          gap:10px;opacity:0.65;cursor:not-allowed;">
+    <img src="https://api.iconify.design/logos/google-play-icon.svg"
+         width="28" height="28" alt="">
+    Google Play <span data-i="playSoon"></span>
+  </button>
+
+</div>
 
   <p data-i="downloadNote"></p>
 </header>
@@ -292,7 +376,11 @@ const translations = {
     headline: "VTuber / YouTuber 動態中心",
     intro: "掌握最新影片與直播，不錯過每一次精彩時刻。",
     download: "查看最新版本",
-    downloadNote: "無廣告測試版・下載及授權限測試使用者",
+   downloadNote: "GitHub 無廣告測試版・下載及授權限測試使用者",
+    downloadNote: "GitHub 无广告测试版・仅限测试用户下载及授权",
+    downloadNote: "GitHub ad-free preview · Restricted test access",
+    downloadNote: "GitHub 広告なしテスト版・テストユーザー限定",
+    downloadNote: "GitHub 광고 없는 테스트 버전 · 테스트 사용자 전용",
     features: "核心功能",
     f1: "📺 YouTube 訂閱同步",
     d1: "透過 Google 帳號授權同步訂閱頻道。",
@@ -458,7 +546,30 @@ const translations = {
     disclaimer: "Google, YouTube, Samsung의 공식 제품이 아닙니다."
   }
 };
+Object.assign(translations["zh-Hant"], {
+  playSoon: "（即將推出）",
+  downloadNote: "GitHub 無廣告測試版・下載及授權限測試使用者"
+});
 
+Object.assign(translations["zh-Hans"], {
+  playSoon: "（即将推出）",
+  downloadNote: "GitHub 无广告测试版・仅限测试用户下载及授权"
+});
+
+Object.assign(translations["en"], {
+  playSoon: "(Coming Soon)",
+  downloadNote: "GitHub ad-free preview · Restricted test access"
+});
+
+Object.assign(translations["ja"], {
+  playSoon: "（近日公開）",
+  downloadNote: "GitHub 広告なしテスト版・テストユーザー限定"
+});
+
+Object.assign(translations["ko"], {
+  playSoon: "(출시 예정)",
+  downloadNote: "GitHub 광고 없는 테스트 버전 · 테스트 사용자 전용"
+});
 Object.assign(translations["zh-Hant"], {"menu": "選單", "home": "首頁", "feedback": "問題回報與功能建議", "guide": "請提供裝置型號、系統與 App 版本，並說明如何重現問題。若是網站問題，請附上瀏覽器名稱。", "privacy": "請登入 GitHub 送出。回報內容會公開，請移除個資、密碼和授權憑證。", "bug": "回報問題", "idea": "提出功能建議"});
 Object.assign(translations["zh-Hans"], {"menu": "菜单", "home": "首页", "feedback": "问题反馈与功能建议", "guide": "请提供设备型号、系统和 App 版本及复现步骤。网站问题请注明浏览器。", "privacy": "请登录 GitHub 提交。内容会公开，请移除个人信息、密码和授权凭证。", "bug": "反馈问题", "idea": "提出功能建议"});
 Object.assign(translations["en"], {"menu": "Menu", "home": "Home", "feedback": "Report a problem or suggest a feature", "guide": "Include your device, OS, app version and steps to reproduce. For website issues, include your browser.", "privacy": "Sign in to GitHub to submit. Reports are public. Remove personal details, passwords and tokens.", "bug": "Report a problem", "idea": "Suggest a feature"});
@@ -515,6 +626,10 @@ changeLanguage("zh-Hant");
 #vt-card .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff30;padding:16px 0 6px}
 #vt-note{width:100%;background:#101321;color:white;border-radius:12px;border:1px solid #827797;font:16px/1.5 system-ui;padding:10px;resize:vertical}
 #vt-public,#vt-card small{font-size:13px;text-align:left;color:#c8cbe0}
+#vt-note::placeholder{color:#b5b2ca;opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  #vt-card .send{transition:background-color .2s ease,color .2s ease}
+}
 #vt-card .send{display:block;width:100%;margin:16px 0 10px;background:#c4adff;color:#1b1233;border:0;border-radius:22px;font:bold 16px system-ui}
 #vt-card button:disabled{background:#393e4f;color:#ced1db;cursor:not-allowed}
 #vt-hint[data-tone="error"]{color:#ffb2bd}
@@ -723,7 +838,15 @@ changeLanguage("zh-Hant");
     else element.dataset.statusKey = key;
     element.textContent = key == null ? "" : words()[key];
   }
+  const wishPrompts = {
+    "zh-Hant": "寫下給大家的聖誕或新年祝福……",
+    "zh-Hans": "写下给大家的圣诞或新年祝福……",
+    en: "Share your Christmas or New Year wishes with everyone…",
+    ja: "みんなにクリスマスや新年のメッセージを書こう…",
+    ko: "모두에게 크리스마스나 새해 인사를 남겨 보세요…"
+  };
   function translateCard() {
+    note.placeholder = wishPrompts[document.documentElement.lang] || wishPrompts["zh-Hant"];
     card.querySelectorAll("[data-status-key]").forEach(el => {
       el.textContent = words()[el.dataset.statusKey];
     });
@@ -740,7 +863,7 @@ changeLanguage("zh-Hant");
   }
 function checkWish(raw) {
   const message = raw.trim();
-  if (!raw) return null;
+  if (!message) return null;
   const key = message.normalize('NFKC').replace(/[\s\p{Cf}\uFE0F]/gu, '');
   if (!key || message.length > 160 || /[\x00-\x08\x0B-\x1F\x7F]/.test(message))
     return 18;
@@ -937,6 +1060,74 @@ function checkWish(raw) {
 
 
 <!-- End Christmas Event -->
+<style>
+#festivals{background:linear-gradient(120deg,#292044,#173b35);color:#e5d9ff;border-bottom:1px solid #b9a5ff;padding:8px}
+#festivals.lunar{background:linear-gradient(110deg,#391629,#852229,#49162a);color:#ffe4a2;border-color:#dca958}
+#festivals .rail{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:clamp(12px,3vw,20px);max-width:480px;margin:auto}
+#festivals .panels{display:grid;align-items:center;text-align:center;font-weight:700;min-height:44px}
+#festivals .panels>*{grid-area:1/1;min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+#festivals #vt-christmas{background:none;border:0;padding:0;color:inherit}
+#festivals [inert]{visibility:hidden}
+#festivals .arrow{display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;padding:0;border:1px solid #ffffff38;background:#ffffff0d;color:inherit;border-radius:50%;cursor:pointer;touch-action:manipulation}
+#festivals .arrow:hover{background:#ffffff23}
+#festivals .arrow:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#festivals .arrow:after{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateX(2px) rotate(135deg)}
+#festivals .arrow:last-child:after{transform:translateX(-2px) rotate(-45deg)}
+#festivals .solo{display:block}
+@media(max-width:480px){
+ #festivals #vt-christmas{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 8px;font-size:14px}
+ #festivals #vt-gift{grid-column:1/-1;justify-self:center;max-width:100%}
+}
+</style>
+<script>
+(()=>{
+ const dayOne=Date.parse('2027-02-06T00:00:00+08:00');
+ const finish=Date.parse('2027-02-21T00:00:00+08:00');
+ if(Date.now()<Date.parse('2026-12-20T00:00:00+08:00')||Date.now()>=finish)return;
+ const labels={
+ 'zh-Hant':['上一個節慶','下一個節慶','農曆新年 • 2 月 6 日 大年初一','農曆新年快樂！羊年行大運'],
+ 'zh-Hans':['上一个节日','下一个节日','农历新年 • 2 月 6 日 大年初一','农历新年快乐！羊年行大运'],
+ en:['Previous holiday','Next holiday','Lunar New Year • February 6','Happy Lunar New Year!'],
+ ja:['前のイベント','次のイベント','旧正月 • 2月6日','旧正月おめでとうございます！'],
+ ko:['이전 명절','다음 명절','설날 • 2월 6일','새해 복 많이 받으세요!']
+ };
+ const christmas=document.getElementById('vt-christmas');
+ const bar=document.createElement('div');
+ bar.id='festivals';
+ bar.innerHTML='<div class="rail"><button class="arrow" type="button"></button><div class="panels" aria-live="polite" aria-atomic="true"><div class="spring"></div></div><button class="arrow" type="button"></button></div>';
+ const [prev,next]=bar.querySelectorAll('button');
+ const spring=bar.querySelector('.spring');
+ if(christmas)spring.before(christmas);
+ document.body.prepend(bar);
+ let lunar=!christmas;
+ function render(){
+   const t=labels[document.documentElement.lang]||labels['zh-Hant'];
+   prev.setAttribute('aria-label',t[0]);
+   next.setAttribute('aria-label',t[1]);
+   if(!christmas?.isConnected){
+     lunar=true;
+     prev.remove();next.remove();
+     bar.firstChild.classList.add('solo');
+   }else christmas.inert=lunar;
+   spring.inert=!lunar;
+   spring.textContent='🏮 '+t[Date.now()<dayOne?2:3]+' 🏮';
+   bar.classList.toggle('lunar',lunar);
+ }
+ prev.onclick=next.onclick=()=>{lunar=!lunar;render()};
+ const watch=new MutationObserver(render);
+ watch.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ watch.observe(spring.parentNode,{childList:true});
+ render();
+ function refresh(){
+   if(Date.now()>=finish){watch.disconnect();bar.remove();return}
+   render();
+   const boundary=Date.now()<dayOne?dayOne:finish;
+   setTimeout(refresh,Math.min(86400000,boundary-Date.now()+10));
+ }
+ refresh();
+})();
+</script>
+
 <section class="glass" style="text-align:center; padding:30px;">
     <h2>其他平台</h2>
 
