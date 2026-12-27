@@ -611,7 +611,7 @@ function changeLanguage(lang) {
   const dictionary = translations[lang] || translations["zh-Hant"];
   document.documentElement.lang = lang;
   const mainLink = document.querySelector(".vt-main");
-  const mainLabel = {"zh-Hant":"返回主站","zh-Hans":"返回主站",en:"Back to main site",ja:"メインサイトへ戻る",ko:"메인 사이트로 돌아가기"}[lang] || "返回主站";
+  const mainLabel = {"zh-Hant":"返回官方首頁","zh-Hans":"返回官网首页",en:"Back to official homepage",ja:"公式サイトに戻る",ko:"공식 홈페이지로 돌아가기"}[lang] || "返回官方首頁";
   mainLink.title = mainLabel;
   mainLink.querySelector("span").textContent = mainLabel;
   vtMenu.querySelector("summary").setAttribute("aria-label", dictionary.menu);
