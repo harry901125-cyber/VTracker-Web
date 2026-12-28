@@ -213,6 +213,9 @@ button.button {
 #ny span+span{border-left:1px solid #ffffff30}
 #ny b{display:block;color:white;font-size:clamp(24px,6vw,32px);font-variant-numeric:tabular-nums}
 #ny span:first-child b{color:#ffd58f}
+#ny.new-year strong{color:#ffe1a4;text-shadow:0 0 16px #ffb7504d}
+#ny-fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;mix-blend-mode:screen}
+@media (prefers-reduced-motion: reduce){#ny-fireworks{display:none}}
 </style>
 <div id="ny" hidden>
   <div><strong></strong><small></small></div>
@@ -233,31 +236,200 @@ button.button {
   };
   const target = Date.parse('2027-01-01T00:00:00+08:00');
   const end = Date.parse('2027-01-08T00:00:00+08:00');
+  // 跟著台灣時間播放。中途進站、重整或從背景回來，都只播放剩餘的部分。
+  const duration = 12000;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const title = panel.querySelector('strong');
+  title.setAttribute('aria-live', 'polite');
+  let dispose;
+  function stopShow() {
+    if (dispose) dispose();
+    dispose = null;
+  }
+
+  function showFireworks() {
+    if (dispose || document.hidden || motion.matches) return;
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    canvas.id = 'ny-fireworks';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.append(canvas);
+
+    let width, height, size, frame;
+    function resize() {
+      width = Math.max(1, window.innerWidth);
+      height = Math.max(1, window.innerHeight);
+      const scale = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1800000 / (width * height)));
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
+      size = Math.min(width * .29, height * .214, 236);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    dispose = () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', resize);
+      canvas.remove();
+    };
+
+    // 煙火的顏色和時間固定，轉動螢幕時也能接續同一場表演。
+    const gold = '#ffb13e', lilac = '#b082ff', rose = '#ff5eab';
+    const blue = '#59cfff', mint = '#58f2c8', pearl = '#fff1cd';
+    let seed = 2027;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    function shell(at, x, y, radius, color, heart, ring = false) {
+      const count = Math.round((ring ? 70 : 96) * radius);
+      const sparks = Array.from({length: count}, (_, i) => {
+        const angle = i * 2.4 + random() * .1;
+        const inner = i % 4 === 0;
+        const speed = inner ? .28 + random() * .28 :
+          ring ? .96 + random() * .06 : Math.sqrt(1 - random() ** 2) * .68 + .36;
+        return {
+          dx: Math.cos(angle) * speed, dy: Math.sin(angle) * speed,
+          color: inner ? heart : color, life: 1.23 + random() * .68,
+          weight: .65 + random() * .85, phase: random() * 6.28
+        };
+      });
+      return {at, x, y, radius, color, sparks};
+    }
+    const shells = [
+      shell(0, .22, .39, 1.04, gold, rose), shell(0, .78, .42, .94, lilac, pearl),
+      shell(.94, .53, .23, .88, rose, gold, true),
+      shell(1.65, .83, .59, .67, blue, pearl), shell(1.94, .18, .63, .7, mint, pearl),
+      shell(2.65, .34, .29, .97, lilac, gold), shell(3.14, .71, .38, 1.1, gold, rose),
+      shell(4.1, .49, .52, 1.1, blue, lilac, true),
+      shell(4.86, .17, .36, .79, rose, pearl), shell(5.12, .82, .28, .82, mint, gold),
+      shell(5.93, .41, .21, .83, gold, pearl), shell(6.48, .71, .57, .99, lilac, rose),
+      shell(7.2, .24, .52, 1.08, blue, gold), shell(7.79, .58, .29, .84, rose, pearl, true),
+      shell(8.55, .16, .34, .71, lilac, pearl), shell(8.76, .85, .33, .76, blue, pearl),
+      shell(9.45, .31, .53, .96, rose, gold), shell(9.48, .68, .51, .99, lilac, gold),
+      shell(10.08, .5, .28, 1.21, gold, pearl)
+    ];
+
+    // 重複使用漸層光點，避免在每一幀為每一粒火花建立漸層。
+    const lights = new Map();
+    function glow(x, y, r, color, alpha) {
+      if (!lights.has(color)) {
+        const light = document.createElement('canvas');
+        light.width = light.height = 64;
+        const pen = light.getContext('2d');
+        const gradient = pen.createRadialGradient(32,32,0,32,32,32);
+        gradient.addColorStop(0, '#fffbe9');
+        gradient.addColorStop(.14, color + 'dd');
+        gradient.addColorStop(.37, color + '50');
+        gradient.addColorStop(1, color + '00');
+        pen.fillStyle = gradient;
+        pen.fillRect(0,0,64,64);
+        lights.set(color, light);
+      }
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(lights.get(color), x-r, y-r, r*2, r*2);
+    }
+    function line(x, y, u, v, color, weight, alpha) {
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = weight;
+      ctx.beginPath();
+      ctx.moveTo(x,y);
+      ctx.lineTo(u,v);
+      ctx.stroke();
+    }
+    function launch(x, y, t) {
+      const rise = z => y + (height - y + 12) * (z * .45 + z*z * .55);
+      const drift = (width * .5 - x) * .38;
+      const head = -t / .82;
+      for (let i = 0; i < 15; i++) {
+        const z = head + i * .015;
+        const a = 1 - i / 15;
+        line(x+drift*z, rise(z), x+drift*(z+.015), rise(z+.015), gold, 1.75*a, .86*a*a);
+        glow(x+drift*z+Math.sin(i*32)*i*.37, rise(z), 3.2, pearl, a);
+      }
+      glow(x+drift*head, rise(head), 12, gold, 1);
+    }
+    // 時間參數決定阻力與重力的位移，低更新率裝置的煙火不會變慢。
+    const spread = t => 1 - Math.exp(-3.15*t);
+    function burst(s, t, x, y) {
+      const r = size * s.radius;
+      const flash = Math.max(0, 1 - 3*t);
+      glow(x, y, r*1.26, s.color, .15 * (1-t/2));
+      if (flash) glow(x, y, r*.49, s.color, flash);
+      const mid = Math.max(0, t-.055-.084*t);
+      const back = Math.max(0, t-.14-.19*t);
+      const dist = r * spread(t), half = r * spread(mid), tail = r * spread(back);
+      const fall = r*.17;
+      for (const p of s.sparks) {
+        if (t >= p.life) continue;
+        const fade = Math.min(1, (p.life-t) * 1.17);
+        const light = fade * (.84 + .16 * Math.cos(17*t + p.phase));
+        const px = x+p.dx*dist, py = y+p.dy*dist + fall*t*t;
+        const mx = x+p.dx*half, my = y+p.dy*half + fall*mid*mid;
+        line(mx, my, x+p.dx*tail, y+p.dy*tail + fall*back*back, p.color, p.weight*.82, light*.28);
+        line(px, py, mx, my, p.color, p.weight*1.25, light*.85);
+        glow(px, py, p.weight*5.3, p.color, light);
+        ctx.globalAlpha = light;
+        ctx.fillStyle = pearl;
+        ctx.fillRect(px-.7,py-.7,1.4,1.4);
+      }
+    }
+    function paint() {
+      const elapsed = Date.now() - target;
+      if (elapsed < 0 || elapsed >= duration || motion.matches || document.hidden) {
+        stopShow();
+        return;
+      }
+      ctx.clearRect(0, 0, width, height);
+      for (const s of shells) {
+        const t = elapsed / 1000 - s.at;
+        if (t < -.82 || t >= 2) continue;
+        const x = s.x * width, y = s.y * height;
+        if (t < 0) launch(x,y,t);
+        else burst(s,t,x,y);
+      }
+      frame = requestAnimationFrame(paint);
+    }
+    paint();
+  }
+
   let timeout;
   function update() {
     clearTimeout(timeout);
     const now = Date.now();
+    const elapsed = now - target;
+    const celebrating = elapsed >= 0 && elapsed < duration;
+    if (!celebrating || document.hidden || motion.matches) stopShow();
     panel.hidden = now >= end;
     if (panel.hidden) return;
-    const left = Math.ceil((target-now)/1000);
     const words = labels[document.documentElement.lang] || labels['zh-Hant'];
-    clock.hidden = left <= 0;
-    panel.querySelector('strong').textContent = words[clock.hidden ? 2 : 0];
-    panel.querySelector('small').textContent = clock.hidden ? '' : words[1]+' · UTC+8';
-    if (clock.hidden) {
-      timeout = setTimeout(update,end-now);
-      return;
+    const finished = elapsed >= 0;
+    panel.classList.toggle('new-year', finished);
+    const heading = words[finished ? 2 : 0];
+    if (title.textContent !== heading) title.textContent = heading;
+    panel.querySelector('small').textContent = finished ? '' : words[1]+' · UTC+8';
+
+    // 歸零時顯示一秒的 00，之後保留原有的新年祝福至 1/7。
+    clock.hidden = elapsed >= 1000;
+    if (!clock.hidden) {
+      const left = Math.max(0, Math.ceil(-elapsed / 1000));
+      const parts = [left/86400,left/3600%24,left/60%60,left%60];
+      digits.forEach((el,i) => {
+        el.textContent = String(Math.floor(parts[i])).padStart(2,'0');
+        names[i].data = words[i+3];
+      });
     }
-    const parts = [left/86400,left/3600%24,left/60%60,left%60];
-    digits.forEach((el,i) => {
-      el.textContent = String(Math.floor(parts[i])).padStart(2,'0');
-      names[i].data = words[i+3];
-    });
-    timeout = setTimeout(update,1000-now%1000);
+    const next = !finished ? 1000-now%1000 :
+      !clock.hidden ? 1000-elapsed : celebrating ? duration-elapsed : end-now;
+    timeout = setTimeout(update, next);
+    if (celebrating) showFireworks();
   }
   new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   document.addEventListener('visibilitychange',update);
+  window.addEventListener('pagehide',stopShow);
   window.addEventListener('pageshow',update);
+  motion.addEventListener?.('change',update);
   update();
 })();
 </script>
