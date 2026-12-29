@@ -394,9 +394,10 @@ button.button {
     paint();
   }
 
-  let timeout;
+  let timeout, midnightFrame;
   function update() {
     clearTimeout(timeout);
+    cancelAnimationFrame(midnightFrame);
     const now = Date.now();
     const elapsed = now - target;
     const celebrating = elapsed >= 0 && elapsed < duration;
@@ -422,7 +423,17 @@ button.button {
     }
     const next = !finished ? 1000-now%1000 :
       !clock.hidden ? 1000-elapsed : celebrating ? duration-elapsed : end-now;
-    timeout = setTimeout(update, next);
+    // 最後 10 秒每 200 毫秒檢查一次，若更早遇到整秒就先更新。
+    const nearMidnight = !finished && elapsed >= -10000 && !document.hidden;
+    timeout = setTimeout(update, nearMidnight ? Math.min(200, next) : next);
+
+    // 最後 200 毫秒也在畫面繪製前檢查。到零點才切換，並取消另一個排程。
+    if (nearMidnight && elapsed >= -200) {
+      midnightFrame = requestAnimationFrame(function check() {
+        if (Date.now() >= target) update();
+        else midnightFrame = requestAnimationFrame(check);
+      });
+    }
     if (celebrating) showFireworks();
   }
   new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
@@ -433,6 +444,132 @@ button.button {
   update();
 })();
 </script>
+
+<!-- NEO(n) 1st. Live at Zepp New Taipei · 折射 REFRACTIO(n) -->
+<style>
+#vt-refraction:not([hidden]) {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:9px 28px;
+  padding:10px 12px;
+  background:radial-gradient(ellipse 370px 140px at calc(50% - 160px) 65%,#31678945,transparent),
+             linear-gradient(107deg,#141b30,#182940 46%,#1d243e 64%,#151b2f);
+  border-bottom:1px solid #384461;
+  color:#eaf8ff;
+  line-height:1.35;
+}
+#vt-refraction .neo-event {display:flex;align-items:center;gap:10px;max-width:100%}
+#vt-refraction svg {width:58px;flex:none}
+#vt-refraction .neo-name {color:#a1dffc;font-size:11px;font-weight:650;letter-spacing:.045em}
+#vt-refraction strong {display:block;font-size:16px;letter-spacing:.035em;margin:2px 0}
+#vt-refraction time {display:block;color:#c0d2e8;font-size:12px;font-variant-numeric:tabular-nums}
+#vt-refraction [role=timer]:not([hidden]) {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;
+  width:min(100%,240px);
+  text-align:center;
+  line-height:1.15;
+}
+#vt-refraction [role=timer] span {
+  padding:5px 0;
+  background:linear-gradient(150deg,#bbebff20,#96dfff0a);
+  border:1px solid #acdeff38;
+  border-radius:11px;
+  color:#c1d8ea;
+  font-size:11px;
+}
+#vt-refraction b {
+  display:block;
+  color:#d0f3ff;
+  font-size:clamp(19px,4.5vw,24px);
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:585px){
+  #vt-refraction:not([hidden]) {flex-direction:column}
+  #vt-refraction svg {width:50px}
+}
+</style>
+<aside id="vt-refraction" aria-labelledby="neo-event-name" hidden>
+  <div class="neo-event">
+    <svg viewBox="0 0 72 60" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="neo-glass" x2="1" y2="1">
+          <stop stop-color="#cffaff" stop-opacity=".55"/>
+          <stop offset=".55" stop-color="#78cbff" stop-opacity=".11"/>
+          <stop offset="1" stop-color="#a18fff" stop-opacity=".47"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 7 8 50h48Z" fill="url(#neo-glass)" stroke="#b3eaff" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="m32 7 5 35L8 50m29-8 19 8" stroke="#b3eaff" stroke-opacity=".55"/>
+      <path d="m1 36 17-4 27-2" stroke="#edfcff" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M45 30 70 20v4Z" fill="#ff9fc6"/>
+      <path d="M45 30 70 24v4Z" fill="#ffda9e"/>
+      <path d="M45 30 70 28v4Z" fill="#84f0df"/>
+      <path d="M45 30 70 32v4Z" fill="#8acfff"/>
+      <path d="M45 30 70 36v4Z" fill="#bca4ff"/>
+      <path d="m45 24 1.3 4.7L51 30l-4.7 1.3L45 36l-1.3-4.7L39 30l4.7-1.3ZM13 12l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#f4fcff"/>
+    </svg>
+    <div>
+      <div class="neo-name" id="neo-event-name" title="NEO(n) 1st. Live at Zepp New Taipei · 折射 REFRACTIO(n)">NEO(n) 1st. Live · REFRACTIO(n)</div>
+      <strong id="neo-heading" aria-live="polite"></strong>
+      <time datetime="2027-01-16T19:00:00+08:00">2027.01.16 19:00 · <span></span></time>
+    </div>
+  </div>
+  <div role="timer" aria-labelledby="neo-event-name neo-heading">
+    <span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span>
+  </div>
+</aside>
+<script>
+(() => {
+  const panel = document.getElementById('vt-refraction');
+  const time = panel.querySelector('time');
+  const start = Date.parse(time.dateTime);
+  const end = Date.parse('2027-01-17T00:00:00+08:00');
+  const heading = panel.querySelector('strong');
+  const zone = time.querySelector('span');
+  const timer = panel.querySelector('[role=timer]');
+  const digits = [...timer.querySelectorAll('b')];
+  const units = digits.map(el => el.parentNode.appendChild(document.createTextNode('')));
+  const labels = {
+    'zh-Hant': ['距離霓彩折射的那一刻','《折射》開演了！','台灣時間','天','時','分','秒'],
+    'zh-Hans': ['距离霓彩折射的那一刻','《折射》开演了！','台湾时间','天','时','分','秒'],
+    en: ['Until REFRACTIO(n)','The show has started!','Taiwan time','Days','Hrs','Min','Sec'],
+    ja: ['「折射」開演まで','「折射」開演！','台湾時間','日','時間','分','秒'],
+    ko: ['REFRACTIO(n) 공연까지','공연이 시작됐어요!','대만 시간','일','시간','분','초']
+  };
+  let tick;
+  function update() {
+    clearTimeout(tick);
+    const now = Date.now();
+    panel.hidden = now >= end;
+    if (panel.hidden) return;
+    const words = labels[document.documentElement.lang] || labels['zh-Hant'];
+    const started = now >= start;
+    const text = words[started ? 1 : 0];
+    if (heading.textContent !== text) heading.textContent = text;
+    if (zone.textContent !== words[2]) zone.textContent = words[2];
+    timer.hidden = started;
+    if (!started) {
+      const left = Math.ceil((start - now) / 1000);
+      const parts = [left / 86400, left / 3600 % 24, left / 60 % 60, left % 60];
+      digits.forEach((el, i) => {
+        const value = String(Math.floor(parts[i])).padStart(2, '0');
+        if (el.textContent !== value) el.textContent = value;
+        if (units[i].data !== words[i + 3]) units[i].data = words[i + 3];
+      });
+    }
+    if (!document.hidden) tick = setTimeout(update, started ? end - now : 1000 - now % 1000);
+  }
+  new MutationObserver(update).observe(document.documentElement, {attributeFilter:['lang']});
+  document.addEventListener('visibilitychange', update);
+  window.addEventListener('pageshow', update);
+  update();
+})();
+</script>
+<!-- End NEO(n) -->
 
 <header class="hero">
   <span class="version">v26.0.2 · Pre-release</span>
