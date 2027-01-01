@@ -1882,10 +1882,28 @@ function checkWish(raw) {
     </a>
 </section>
 <footer>
-  <p>© 2026 V-Tracker</p>
+  <p>© <span id="copyright-year">2027</span> V-Tracker</p>
   <p data-i="footer">台灣自主開發</p>
   <small data-i="disclaimer">非 Google、YouTube 或 Samsung 官方產品。</small>
   <a class="vt-privacy" data-policy href="https://harry901125-cyber.github.io/privacy.html" rel="privacy-policy">隱私權政策</a>
 </footer>
+<script>
+(() => {
+  const year = document.getElementById("copyright-year");
+  let timer;
+  function updateYear() {
+    clearTimeout(timer);
+    const now = new Date();
+    year.textContent = now.getFullYear();
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    timer = setTimeout(updateYear, midnight - now + 50);
+  }
+  updateYear();
+  window.addEventListener("pageshow", updateYear);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateYear();
+  });
+})();
+</script>
 </body>
 </html>
