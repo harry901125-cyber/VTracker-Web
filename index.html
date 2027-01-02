@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#101321">
 <meta name="description" content="V-Tracker — VTuber / YouTuber 動態中心">
 <title>V-Tracker for Android</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4861119244672049"
+     crossorigin="anonymous"></script>
 
 <style>
 :root {
@@ -125,16 +127,18 @@ li { margin: 10px 0; }
 
 .pass { color: #81c995; }
 
-/* Keep the slot measurable until AdSense reports an empty response. */
-.vt-footer-ad {
+/* Let AdSense measure both slots. Collapse only the slot it reports as empty. */
+.vt-middle-ad, .vt-footer-ad {
   max-width: 1080px;
   margin: 32px auto;
+}
+.vt-footer-ad {
   padding: 0 16px;
 }
-.vt-footer-ad > ins.adsbygoogle[data-ad-status="unfilled"] {
+:is(.vt-middle-ad, .vt-footer-ad) > ins.adsbygoogle[data-ad-status="unfilled"] {
   display: none !important;
 }
-.vt-footer-ad:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
+:is(.vt-middle-ad, .vt-footer-ad):has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
   margin-block: 0;
 }
 
@@ -1049,6 +1053,19 @@ footer .vt-privacy{display:flex;width:fit-content;margin:8px auto 0}
   </details>
 </section>
 
+<div class="vt-middle-ad">
+<!-- V-Tracker 官網中間廣告 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-4861119244672049"
+     data-ad-slot="6242718831"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
+
 <section id="history">
   <h2 data-i="history"></h2>
 
@@ -1900,8 +1917,6 @@ function checkWish(raw) {
     </a>
 </section>
 <div class="vt-footer-ad">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4861119244672049"
-     crossorigin="anonymous"></script>
 <!-- V-Tracker 官網底部廣告 -->
 <ins class="adsbygoogle"
      style="display:block"
